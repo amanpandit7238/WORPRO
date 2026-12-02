@@ -1,0 +1,22 @@
+{
+  "name": "WORPRO — Home Services",
+  "short_name": "WORPRO",
+  "description": "Trusted Local Service Network — Electrician, Plumber, Maid, Driver & More",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6fc",
+  "theme_color": "#08265c",
+  "icons": [
+    {
+      "src": "./worpro-logo.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "./worpro-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

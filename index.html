@@ -6,109 +6,190 @@
 <meta name="theme-color" content="#08265c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WORPRO">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./worpro-logo.webp">
 <title>WORPRO — Professional Home Services</title>
 <style>
 :root{
-  --navy:#08265c;--blue:#075bd8;--blue2:#1678f2;--orange:#ff7100;
-  --bg:#f2f6fc;--card:#ffffff;--text:#14233d;--muted:#64748b;
-  --line:#e2e8f0;--red:#b42318;--green:#087443;--amber:#b45309;
-  --shadow:0 12px 32px rgba(8,38,92,.07)
+  --navy:#071f4d;--navy2:#0c3175;--blue:#075bd8;--blue2:#1d80ff;--orange:#ff7100;
+  --bg:#f1f5fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;
+  --line:#e2e8f0;--red:#b42318;--green:#067647;--amber:#b45309;
+  --shadow:0 14px 36px rgba(7,31,77,.07);
+  --shadow-lg:0 20px 44px rgba(7,31,77,.12);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:radial-gradient(circle at 92% 0%,#e2eeff 0,transparent 30%),var(--bg);
+  background:
+    radial-gradient(circle at 95% -5%,#dbeafe 0,transparent 35%),
+    radial-gradient(circle at 0% 20%,#fff1e6 0,transparent 22%),
+    var(--bg);
   color:var(--text);
   font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
+
+/* HEADER & BRANDING */
 header{
-  position:relative;overflow:hidden;color:#fff;padding:18px 16px 24px;
-  background:linear-gradient(122deg,#061e4a 0%,#075bd8 70%,#1982ff 100%);
-  box-shadow:0 8px 24px rgba(7,91,216,.18);
+  position:relative;overflow:hidden;color:#fff;padding:18px 16px 26px;
+  background:linear-gradient(125deg,#05193d 0%,#083482 52%,#0c68eb 100%);
+  box-shadow:0 10px 28px rgba(7,31,77,.2);
+}
+header:before{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,113,0,.22),transparent 70%);
+  left:-90px;bottom:-180px;pointer-events:none;
 }
 header:after{
-  content:"";position:absolute;width:260px;height:260px;border:34px solid rgba(255,255,255,.07);
-  border-radius:50%;right:-85px;top:-135px;pointer-events:none;
+  content:"";position:absolute;width:270px;height:270px;border:36px solid rgba(255,255,255,.06);
+  border-radius:50%;right:-80px;top:-140px;pointer-events:none;
 }
-header .wrap,main{max-width:1080px;margin:auto;position:relative;z-index:1}
+header .wrap,main{max-width:1100px;margin:auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brandline{display:flex;align-items:center;gap:12px;min-width:0}
+.brandline{display:flex;align-items:center;gap:13px;min-width:0}
 .brand-logo{
   width:56px;height:56px;object-fit:cover;border-radius:16px;background:#fff;
-  box-shadow:0 8px 20px rgba(0,20,60,.28);border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 10px 24px rgba(0,15,45,.34);border:2px solid rgba(255,255,255,.55);
 }
-.brand{font-size:26px;line-height:1;font-weight:950;letter-spacing:1.2px}
+.brand{font-size:27px;line-height:1;font-weight:950;letter-spacing:1.2px}
 .brand span{color:#ff8a19}
-.tag{font-size:12.5px;color:#dbeafe;margin-top:5px}
-.header-right{display:flex;align-items:center;gap:8px}
-#lang{width:auto!important;min-width:98px;padding:8px 12px;background:#fff;color:var(--navy);border:0;font-weight:700;font-size:13px;border-radius:10px}
-.live-dot{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:6px 11px;border-radius:99px;font-size:11.5px;font-weight:700}
-.live-dot i{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-main{padding:18px 14px 44px}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:20px;
-  padding:20px;margin:0 0 16px;box-shadow:var(--shadow);
+.tag{font-size:12.5px;color:#dbeafe;margin-top:5px;font-weight:500}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.install-btn{
+  background:linear-gradient(110deg,#ff7100,#ff9436);color:#fff;border:0;
+  padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 14px rgba(255,113,0,.35);
 }
-h2{font-size:20px;letter-spacing:-.3px;margin:0 0 14px;color:var(--navy);font-weight:800}
+#lang{
+  width:auto!important;min-width:94px;padding:8px 11px;background:rgba(255,255,255,.96);
+  color:var(--navy);border:0;font-weight:800;font-size:12.5px;border-radius:10px;
+}
+.live-dot{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);padding:6px 11px;border-radius:99px;font-size:11.5px;font-weight:700;
+}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+
+/* TRUST HERO STRIP */
+.trust-strip{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;
+}
+.trust-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  padding:5px 11px;border-radius:99px;font-size:11.5px;font-weight:600;color:#eff6ff;
+}
+
+main{padding:18px 14px 72px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:22px;margin:0 0 16px;box-shadow:var(--shadow);
+}
+h2{font-size:20px;letter-spacing:-.35px;margin:0 0 14px;color:var(--navy);font-weight:850}
 h3{font-size:16px;margin:0 0 10px;color:var(--navy);font-weight:800}
 .muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
-.kpi{background:#f8fbff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.kpi .k-label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
-.kpi .k-val{font-size:22px;font-weight:900;color:var(--navy);margin-top:4px}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi{
+  background:linear-gradient(145deg,#ffffff,#f8fbff);border:1px solid var(--line);
+  border-radius:18px;padding:16px;position:relative;overflow:hidden;
+}
+.kpi:after{
+  content:"";position:absolute;right:-14px;top:-14px;width:54px;height:54px;border-radius:50%;
+  background:rgba(7,91,216,.06);
+}
+.kpi .k-label{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.kpi .k-val{font-size:24px;font-weight:950;color:var(--navy);margin-top:5px}
 .kpi.green .k-val{color:var(--green)}
 .kpi.orange .k-val{color:var(--orange)}
 
-label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px;color:#334155}
+label{display:block;font-weight:750;font-size:12.5px;margin:10px 0 5px;color:#334155}
 input,select,textarea{
-  width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;font:inherit;
+  width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 14px;font:inherit;
   background:#f8fafc;color:var(--text);outline:none;transition:border .18s,box-shadow .18s,background .18s;
 }
 input:focus,select:focus,textarea:focus{
-  border-color:var(--blue2);box-shadow:0 0 0 3px rgba(22,120,242,.12);background:#fff;
+  border-color:var(--blue2);box-shadow:0 0 0 3px rgba(29,128,255,.14);background:#fff;
 }
 textarea{min-height:82px;resize:vertical}
 
-button{
+button,.btn-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
   border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer;
   background:linear-gradient(110deg,var(--blue),var(--blue2));color:#fff;
   box-shadow:0 6px 16px rgba(7,91,216,.2);transition:transform .15s,filter .15s;
 }
-button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button:hover,.btn-link:hover{filter:brightness(1.05);transform:translateY(-1px)}
 button:active{transform:translateY(0)}
-button.secondary{background:#edf3fc;color:var(--navy);box-shadow:none;border:1px solid #d5e2f6}
-button.success-btn{background:linear-gradient(110deg,#087443,#10b981);box-shadow:0 6px 14px rgba(16,185,129,.22)}
+button.secondary,.btn-link.secondary{background:#eef4fd;color:var(--navy);box-shadow:none;border:1px solid #d5e2f6}
+button.success-btn,.btn-link.success-btn{background:linear-gradient(110deg,#067647,#10b981);box-shadow:0 6px 14px rgba(16,185,129,.22)}
+button.orange-btn,.btn-link.orange-btn{background:linear-gradient(110deg,#e65c00,#ff851b);box-shadow:0 6px 14px rgba(255,113,0,.25)}
 button.warn{background:#fff0ed;color:var(--red);box-shadow:none;border:1px solid #f7c5c0}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 
+/* MAIN TABS & SUB-TABS */
 .tabs{
-  display:flex;gap:8px;margin:0 0 16px;padding:6px;overflow-x:auto;
-  background:#e6eefb;border:1px solid #d5e2f6;border-radius:16px;
+  display:flex;gap:7px;margin:0 0 16px;padding:6px;overflow-x:auto;
+  background:#e3ecf9;border:1px solid #d2e0f6;border-radius:16px;
 }
 .tabs button{
-  flex:1;min-width:120px;background:transparent;color:#3b4d6b;
+  flex:1;min-width:118px;background:transparent;color:#3b4d6b;
   box-shadow:none;padding:11px 10px;font-size:13px;white-space:nowrap;border-radius:12px;
 }
-.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 4px 12px rgba(12,43,91,.1)}
+.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 4px 14px rgba(7,31,77,.1)}
 
-/* Visual Service Picker Cards */
-.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-bottom:18px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.subtabs button{
+  background:#f1f5f9;color:#475569;box-shadow:none;padding:8px 14px;font-size:12.5px;border-radius:99px;border:1px solid var(--line);
+}
+.subtabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* VISUAL SERVICE CARDS + RATE BADGE */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-wrap input{padding-left:40px;background:#fff;border-radius:14px}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6}
+
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px;margin-bottom:16px}
 .srv-card{
-  border:1.5px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;
-  background:#fbfdff;cursor:pointer;transition:all .16s ease;
+  position:relative;border:1.5px solid var(--line);border-radius:18px;padding:15px 10px 13px;text-align:center;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);cursor:pointer;transition:all .16s ease;
 }
-.srv-card:hover{border-color:#93c5fd;transform:translateY(-2px);background:#fff}
+.srv-card:hover{border-color:#93c5fd;transform:translateY(-2px);box-shadow:0 8px 20px rgba(7,91,216,.08)}
 .srv-card.selected{
-  border-color:var(--blue);background:#eff6ff;
-  box-shadow:0 6px 16px rgba(7,91,216,.14);
+  border-color:var(--blue);background:linear-gradient(180deg,#eff6ff 0%,#e0eeff 100%);
+  box-shadow:0 8px 20px rgba(7,91,216,.15);
 }
-.srv-card .emoji{font-size:28px;display:block;margin-bottom:6px}
-.srv-card .sname{font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.srv-card .s-icon-box{
+  width:52px;height:52px;border-radius:16px;margin:0 auto 8px;display:flex;align-items:center;
+  justify-content:center;font-size:26px;background:#fff;box-shadow:0 4px 12px rgba(15,23,42,.06);
+}
+.srv-card .sname{font-size:13px;font-weight:800;color:var(--navy);line-height:1.25;display:block}
+.srv-card .sprice{
+  display:inline-block;margin-top:6px;font-size:11px;font-weight:800;
+  color:var(--green);background:#dcfce7;padding:3px 8px;border-radius:99px;
+}
+
+/* RATE CARD PREVIEW BOX */
+.rate-preview{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(110deg,#f0f7ff,#eef2ff);border:1px solid #c7d9ff;
+  border-radius:16px;padding:14px 16px;margin-bottom:16px;
+}
+
+/* 4-STEP ORDER TRACKER */
+.tracker{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px;
+}
+.t-step{
+  text-align:center;padding:7px 4px;border-radius:10px;background:#f1f5f9;
+  font-size:10.5px;font-weight:700;color:#64748b;border:1px solid transparent;
+}
+.t-step.done{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.t-step.active{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
 
 .notice{padding:13px 15px;border-radius:14px;background:#fff7e8;border:1px solid #ffe0a3;margin:12px 0;font-size:13px}
 .notice.success{background:#eaf8f0;border-color:#a7e3c2;color:#065f46}
@@ -119,36 +200,61 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .pill.orange{background:#ffedd5;color:#9a3412}
 .pill.red{background:#fee2e2;color:#991b1b}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.item{
-  border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;
-  background:#fcfdff;
-}
+.item{border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px;background:#fcfdff}
 .item:last-child{margin-bottom:0}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 #auth{max-width:680px;margin:20px auto}
 #userEmail{overflow-wrap:anywhere}
-#status{padding:11px 14px;border-radius:12px;background:#f8fafc;border:1px solid var(--line)}
-.footer{text-align:center;color:#8491a5;font-size:12px;padding:18px 10px}
+#status{padding:9px 13px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:12px}
 
-/* Floating Toast */
+/* RATING STARS */
+.star-row{display:inline-flex;gap:4px;align-items:center;margin-top:6px}
+.star-btn{
+  background:#fffbeb;color:#d97706;border:1px solid #fde68a;box-shadow:none;
+  padding:5px 9px;font-size:12px;border-radius:8px;
+}
+.star-btn:hover{background:#f59e0b;color:#fff}
+
+/* FLOATING WHATSAPP HELP + MODALS */
+.wa-float{
+  position:fixed;bottom:18px;left:18px;z-index:900;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:#16a34a;color:#fff;font-weight:800;font-size:13px;
+  padding:11px 16px;border-radius:99px;box-shadow:0 10px 26px rgba(22,163,74,.35);
+}
+.wa-float:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+.modal-bg{
+  position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-box{
+  background:#fff;border-radius:22px;max-width:480px;width:100%;padding:22px;
+  max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);
+}
+
+.footer{text-align:center;color:#64748b;font-size:12px;padding:18px 10px}
+.footer a{color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;margin:0 6px}
+
 #toast{
   position:fixed;bottom:20px;right:20px;z-index:999;max-width:340px;
   background:#0f172a;color:#fff;padding:13px 18px;border-radius:14px;
   font-size:13px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.22);
-  transition:opacity .25s,transform .25s;
 }
 #toast.error{background:#b42318}
-#toast.success{background:#087443}
+#toast.success{background:#067647}
 
 @media(max-width:620px){
   header{padding:15px 14px 20px}
   .brand-logo{width:48px;height:48px;border-radius:14px}
   .brand{font-size:22px}
-  main{padding:14px 11px 36px}
-  .card{padding:16px;border-radius:17px}
+  main{padding:14px 11px 78px}
+  .card{padding:16px;border-radius:18px}
   .srv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tracker{grid-template-columns:repeat(2,1fr)}
   h2{font-size:18px}
-  #toast{left:14px;right:14px;bottom:14px;max-width:none}
+  #toast{left:14px;right:14px;bottom:70px;max-width:none}
+  .wa-float{bottom:14px;left:14px;padding:10px 14px;font-size:12px}
 }
 </style>
 </head>
@@ -158,19 +264,25 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="wrap">
     <div class="top">
       <div class="brandline">
-        <img class="brand-logo" src="worpro-logo.webp" alt="WORPRO logo" onerror="this.style.display='none'">
+        <img class="brand-logo" src="./worpro-logo.webp" alt="WORPRO logo" onerror="this.style.display='none'">
         <div>
           <div class="brand">WOR<span>PRO</span></div>
-          <div class="tag" data-hi="आपके शहर की भरोसेमंद सर्विस, एक जगह" data-en="Your city's trusted service network">आपके शहर की भरोसेमंद सर्विस, एक जगह</div>
+          <div class="tag" data-hi="आपके शहर का भरोसेमंद होम सर्विस नेटवर्क" data-en="Your city's trusted home service network">आपके शहर का भरोसेमंद होम सर्विस नेटवर्क</div>
         </div>
       </div>
       <div class="header-right">
+        <button id="installAppBtn" class="install-btn hidden" data-hi="📲 ऐप इंस्टॉल करें" data-en="📲 Install App">📲 ऐप इंस्टॉल करें</button>
         <span class="live-dot"><i></i> <span data-hi="लाइव" data-en="LIVE">लाइव</span></span>
         <select id="lang" aria-label="Language">
           <option value="hi">हिंदी</option>
           <option value="en">English</option>
         </select>
       </div>
+    </div>
+    <div class="trust-strip">
+      <span class="trust-chip" data-hi="🛡️ सत्यापित पार्टनर" data-en="🛡️ Verified Partners">🛡️ सत्यापित पार्टनर</span>
+      <span class="trust-chip" data-hi="⚡ तेज़ और समय पर सेवा" data-en="⚡ Fast On-Time Arrival">⚡ तेज़ और समय पर सेवा</span>
+      <span class="trust-chip" data-hi="✅ 30-दिन काम की गारंटी" data-en="✅ 30-Day Service Warranty">✅ 30-दिन काम की गारंटी</span>
     </div>
   </div>
 </header>
@@ -210,7 +322,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <div>
         <div class="muted" data-hi="लॉगिन अकाउंट" data-en="Signed-in account">लॉगिन अकाउंट</div>
         <b id="userEmail" style="font-size:15px"></b>
-        <div id="roleText" class="muted" style="font-weight:700;color:var(--blue)"></div>
+        <div id="roleText" class="muted" style="font-weight:800;color:var(--blue)"></div>
       </div>
       <div class="row">
         <span class="pill">WORPRO PRO</span>
@@ -227,10 +339,17 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
     <!-- TAB 1: CUSTOMER BOOKING -->
     <section id="tab-customer" class="card">
-      <h2 data-hi="आपको किस काम के लिए पार्टनर चाहिए?" data-en="Which service do you need today?">आपको किस काम के लिए पार्टनर चाहिए?</h2>
+      <h2 data-hi="आज किस काम के लिए पार्टनर चाहिए?" data-en="What service do you need today?">आज किस काम के लिए पार्टनर चाहिए?</h2>
+
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input id="srvSearch" placeholder="सर्विस खोजें: इलेक्ट्रीशियन, प्लंबर, मेड, ड्राइवर...">
+      </div>
+
       <div id="serviceCards" class="srv-grid"></div>
 
-      <hr>
+      <div id="ratePreview" class="rate-preview"></div>
+
       <h3 data-hi="बुकिंग की जानकारी भरें" data-en="Enter Booking Details">बुकिंग की जानकारी भरें</h3>
       <div class="grid">
         <div>
@@ -270,28 +389,27 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <textarea id="details" maxlength="1000" placeholder="जैसे: पंखा नहीं चल रहा / नल से पानी टपक रहा है"></textarea>
 
       <div class="actions">
-        <button id="bookBtn" data-hi="✅ बुकिंग कन्फर्म करें" data-en="✅ Submit Booking">✅ बुकिंग कन्फर्म करें</button>
+        <button id="bookBtn" data-hi="✅ बुकिंग कन्फर्म करें" data-en="✅ Confirm Booking">✅ बुकिंग कन्फर्म करें</button>
       </div>
-      <div class="muted" style="margin-top:10px" data-hi="सुरक्षा: ग्राहक का मोबाइल नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।" data-en="Privacy: Your phone & address are only shared with your assigned worker and admin.">सुरक्षा: ग्राहक का मोबाइल नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।</div>
+      <div class="muted" style="margin-top:10px" data-hi="सुरक्षा: आपका फोन नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।" data-en="Privacy: Your phone & address are only shared with your assigned worker and admin.">सुरक्षा: आपका फोन नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।</div>
     </section>
 
     <!-- TAB 2: MY ORDERS -->
     <section id="tab-orders" class="card hidden">
       <div class="row" style="margin-bottom:12px">
-        <h2 style="margin:0" data-hi="मेरी बुकिंग्स" data-en="My Bookings">मेरी बुकिंग्स</h2>
+        <h2 style="margin:0" data-hi="मेरी बुकिंग्स और लाइव ट्रैकर" data-en="My Bookings & Live Tracker">मेरी बुकिंग्स और लाइव ट्रैकर</h2>
         <button id="refreshBtn" class="secondary" style="padding:9px 14px;font-size:13px" data-hi="🔄 रीफ्रेश" data-en="🔄 Refresh">🔄 रीफ्रेश</button>
       </div>
-      <div id="ordersList" class="muted" data-hi="बुकिंग लोड हो रही हैं..." data-en="Loading bookings...">बुकिंग लोड हो रही हैं...</div>
+      <div id="ordersList" class="muted">बुकिंग लोड हो रही हैं...</div>
     </section>
 
     <!-- TAB 3: WORKER PANEL -->
     <section id="tab-worker" class="card hidden">
       <div id="workerStatusBanner" class="hidden"></div>
 
-      <!-- Registration Box (Hidden automatically once approved) -->
       <div id="workerRegBox">
         <h2 data-hi="वर्कर पार्टनर रजिस्ट्रेशन" data-en="Worker Partner Registration">वर्कर पार्टनर रजिस्ट्रेशन</h2>
-        <div class="notice" data-hi="₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको काम मिलना शुरू होगा।" data-en="₹25 registration record is kept. Once approved by Admin, you will receive live bookings.">₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको काम मिलना शुरू होगा।</div>
+        <div class="notice" data-hi="₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको लाइव बुकिंग मिलना शुरू होंगी।" data-en="₹25 registration record is kept. Once approved by Admin, you will receive live bookings.">₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको लाइव बुकिंग मिलना शुरू होंगी।</div>
         <div class="grid">
           <div><label data-hi="पूरा नाम" data-en="Full name">पूरा नाम</label><input id="workerName" maxlength="100"></div>
           <div><label data-hi="मोबाइल नंबर" data-en="Phone number">मोबाइल नंबर</label><input id="workerPhone" inputmode="tel" maxlength="15"></div>
@@ -321,7 +439,6 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div id="workerState" class="muted" style="margin-top:8px"></div>
       </div>
 
-      <!-- Worker Live Dashboard -->
       <div id="workerDashboard" class="hidden">
         <div class="row" style="margin-bottom:12px">
           <div>
@@ -330,6 +447,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
           </div>
           <button id="workerRefreshBtn" class="secondary" style="padding:9px 14px;font-size:13px" data-hi="🔄 रीफ्रेश" data-en="🔄 Refresh">🔄 रीफ्रेश</button>
         </div>
+
+        <div id="workerKpis" class="kpi-grid"></div>
 
         <div class="notice success" data-hi="नई बुकिंग आने पर अपने-आप आवाज़ और सूचना मिलेगी। पहले 'Accept' दबाने वाले पार्टनर को काम मिलेगा।" data-en="You will get live alerts on new bookings. First partner to accept gets the job.">नई बुकिंग आने पर अपने-आप आवाज़ और सूचना मिलेगी। पहले 'Accept' दबाने वाले पार्टनर को काम मिलेगा।</div>
 
@@ -341,16 +460,19 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div id="activeWorkerJob" class="muted">अभी कोई चालू काम नहीं है।</div>
 
         <hr>
-        <h3 data-hi="💰 पूरा किया गया काम और कीमत" data-en="💰 Completed Jobs & Quotes">💰 पूरा किया गया काम और कीमत</h3>
+        <h3 data-hi="💰 पूरा किया गया काम और कमाई" data-en="💰 Completed Jobs & Earnings">💰 पूरा किया गया काम और कमाई</h3>
         <div id="completedWorkerJobs" class="muted">अभी कोई रिकॉर्ड नहीं है।</div>
       </div>
     </section>
 
     <!-- TAB 4: ADMIN PANEL -->
     <section id="tab-admin" class="card hidden">
-      <div class="row" style="margin-bottom:12px">
+      <div class="row" style="margin-bottom:14px">
         <h2 style="margin:0" data-hi="एडमिन मास्टर कंट्रोल पैनल" data-en="Admin Master Control Panel">एडमिन मास्टर कंट्रोल पैनल</h2>
-        <button id="loadAdmin" style="padding:9px 15px;font-size:13px" data-hi="🔄 सारा डेटा रीफ्रेश करें" data-en="🔄 Refresh All Data">🔄 सारा डेटा रीफ्रेश करें</button>
+        <div class="row">
+          <button id="exportCsvBtn" class="secondary" style="padding:9px 13px;font-size:12.5px" data-hi="📥 Excel (CSV) डाउनलोड" data-en="📥 Export CSV">📥 Excel (CSV) डाउनलोड</button>
+          <button id="loadAdmin" style="padding:9px 14px;font-size:12.5px" data-hi="🔄 रीफ्रेश" data-en="🔄 Refresh">🔄 रीफ्रेश</button>
+        </div>
       </div>
 
       <div id="adminLock" class="notice error" data-hi="यह पैनल केवल स्वीकृत एडमिन के लिए है।" data-en="This panel is restricted to approved admins.">यह पैनल केवल स्वीकृत एडमिन के लिए है।</div>
@@ -358,41 +480,69 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <div id="adminData" class="hidden">
         <div id="adminStats" class="kpi-grid"></div>
 
-        <h3 data-hi="🪪 वर्कर रजिस्ट्रेशन रिक्वेस्ट" data-en="🪪 Worker Registration Requests">🪪 वर्कर रजिस्ट्रेशन रिक्वेस्ट</h3>
-        <div id="workerAdminList" class="muted">लोड हो रहा है...</div>
+        <div class="subtabs" id="adminSubTabs">
+          <button class="active" data-admintab="workers" data-hi="🪪 वर्कर रिक्वेस्ट" data-en="🪪 Workers">🪪 वर्कर रिक्वेस्ट</button>
+          <button data-admintab="quotes" data-hi="💬 कीमत मंजूरी" data-en="💬 Price Quotes">💬 कीमत मंजूरी</button>
+          <button data-admintab="bookings" data-hi="📋 सभी बुकिंग" data-en="📋 Bookings">📋 सभी बुकिंग</button>
+          <button data-admintab="finance" data-hi="📊 कमाई और कमीशन" data-en="📊 Finance">📊 कमाई और कमीशन</button>
+        </div>
 
-        <hr>
-        <h3 data-hi="💬 वर्कर द्वारा भेजी गई कीमतें (मंजूरी के लिए)" data-en="💬 Pending Worker Price Quotes">💬 वर्कर द्वारा भेजी गई कीमतें (मंजूरी के लिए)</h3>
-        <div id="adminQuotesList" class="muted">लोड हो रहा है...</div>
+        <div id="adminSec-workers">
+          <div id="workerAdminList" class="muted">लोड हो रहा है...</div>
+        </div>
 
-        <hr>
-        <h3 data-hi="📋 सभी ग्राहक बुकिंग्स" data-en="📋 All Customer Bookings">📋 सभी ग्राहक बुकिंग्स</h3>
-        <div id="adminList" class="muted">लोड हो रहा है...</div>
+        <div id="adminSec-quotes" class="hidden">
+          <div id="adminQuotesList" class="muted">लोड हो रहा है...</div>
+        </div>
 
-        <hr>
-        <h3 data-hi="📊 कमाई और WORPRO कमीशन (70% / 30%)" data-en="📊 Finance & WORPRO Commission (70% / 30%)">📊 कमाई और WORPRO कमीशन (70% / 30%)</h3>
-        <div id="adminFinanceList" class="muted">लोड हो रहा है...</div>
+        <div id="adminSec-bookings" class="hidden">
+          <div class="search-wrap">
+            <span>🔍</span>
+            <input id="adminBookingSearch" placeholder="नाम, फोन या सर्विस से खोजें...">
+          </div>
+          <div id="adminList" class="muted">लोड हो रहा है...</div>
+        </div>
+
+        <div id="adminSec-finance" class="hidden">
+          <div id="adminFinanceList" class="muted">लोड हो रहा है...</div>
+        </div>
       </div>
     </section>
   </div>
 
   <!-- SYSTEM STATUS FOOTER -->
-  <div class="card" style="padding:14px 18px">
+  <div class="card" style="padding:13px 18px">
     <div class="row">
-      <strong style="font-size:13px;color:var(--navy)" data-hi="सिस्टम कनेक्शन" data-en="System Connection">सिस्टम कनेक्शन</strong>
+      <strong style="font-size:12.5px;color:var(--navy)" data-hi="सिस्टम कनेक्शन" data-en="System Connection">सिस्टम कनेक्शन</strong>
       <div id="status" class="muted">कनेक्ट हो रहा है...</div>
     </div>
   </div>
-  <div class="footer">WORPRO • Trusted Local Service Network • Powered by Supabase Realtime</div>
+  <div class="footer">
+    WORPRO • Trusted Home Service Network
+    <div style="margin-top:6px">
+      <a onclick="openPolicyModal('terms')" data-hi="नियम और शर्तें" data-en="Terms & Warranty">नियम और शर्तें</a> •
+      <a onclick="openPolicyModal('privacy')" data-hi="प्राइवेसी पॉलिसी" data-en="Privacy Policy">प्राइवेसी पॉलिसी</a>
+    </div>
+  </div>
 </main>
 
+<a id="waHelpBtn" class="wa-float" target="_blank" rel="noopener">💬 <span data-hi="सहायता (WhatsApp)" data-en="Help (WhatsApp)">सहायता (WhatsApp)</span></a>
+<div id="modalRoot"></div>
 <div id="toast" class="hidden"></div>
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+// =====================================================================
+// 1. APNI DETAILS YAHAN SET KAREIN (SIRF YEH 3 LINES CHECK KAREIN)
+// =====================================================================
+const ADMIN_EMAIL = 'apna_admin_email@gmail.com';  // 👈 Apna asli Admin Email likhein
+const SUPPORT_WHATSAPP = '919876543210';           // 👈 91 ke saath apna WhatsApp number
+const BUSINESS_UPI_ID = 'worpro@upi';              // 👈 Apna UPI ID (Customer UPI pay ke liye)
+
 const SUPABASE_URL = 'https://ejilquxcccxucnvktmgy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_x6lS9XO1tokibmVGHm1f-Q_Qp0PmTGC';
+
 const configured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -401,21 +551,26 @@ let currentRole = 'customer';
 let language = 'hi';
 let lastAvailableCount = -1;
 let realtimeSubscribed = false;
+let deferredInstallPrompt = null;
+let cachedAdminBookings = [];
+let cachedAdminFinance = [];
 
 const $ = id => document.getElementById(id);
 const say = (hi, en) => language === 'hi' ? hi : en;
 
+$('waHelpBtn').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Team, mujhe help chahiye.')}`;
+
 const SERVICE_CATALOG = [
-  { value: 'Plumbing', emoji: '🔧', hi: 'प्लंबिंग', en: 'Plumbing' },
-  { value: 'Electrician', emoji: '⚡', hi: 'इलेक्ट्रीशियन', en: 'Electrician' },
-  { value: 'AC Repair', emoji: '❄️', hi: 'AC रिपेयर', en: 'AC Repair' },
-  { value: 'Carpenter', emoji: '🪚', hi: 'कारपेंटर', en: 'Carpenter' },
-  { value: 'Painting', emoji: '🎨', hi: 'पेंटिंग', en: 'Painting' },
-  { value: 'Cleaning', emoji: '🧹', hi: 'क्लीनिंग', en: 'Cleaning' },
-  { value: 'Deep Cleaning', emoji: '✨', hi: 'डीप क्लीनिंग', en: 'Deep Cleaning' },
-  { value: 'Maid', emoji: '🏠', hi: 'मेड / घर काम', en: 'Maid Help' },
-  { value: 'Driver', emoji: '🚗', hi: 'ड्राइवर', en: 'Driver' },
-  { value: 'Appliance Repair', emoji: '🔌', hi: 'उपकरण रिपेयर', en: 'Appliances' }
+  { value: 'Plumbing', emoji: '🔧', price: 199, hi: 'प्लंबिंग', en: 'Plumbing', descHi: 'नल, पाइप लीकेज, टैंक और बाथरूम फिटिंग', descEn: 'Tap leak, pipe fitting, tank & bathroom work' },
+  { value: 'Electrician', emoji: '⚡', price: 199, hi: 'इलेक्ट्रीशियन', en: 'Electrician', descHi: 'पंखा, स्विचबोर्ड, MCB, वायरिंग और इन्वर्टर', descEn: 'Fan, switchboard, MCB, wiring & inverter' },
+  { value: 'AC Repair', emoji: '❄️', price: 399, hi: 'AC रिपेयर', en: 'AC Repair', descHi: 'AC सर्विसिंग, गैस रिफिल और कूलिंग चेक', descEn: 'AC servicing, gas refill & cooling check' },
+  { value: 'Carpenter', emoji: '🪚', price: 249, hi: 'कारपेंटर', en: 'Carpenter', descHi: 'दरवाज़ा लॉक, अलमारी, बेड और फर्नीचर मरम्मत', descEn: 'Door lock, cupboard, hinges & furniture fix' },
+  { value: 'Painting', emoji: '🎨', price: 499, hi: 'पेंटिंग', en: 'Painting', descHi: 'कमरा पेंटिंग, पुट्टी और वाटरप्रूफिंग', descEn: 'Wall painting, putty & waterproofing' },
+  { value: 'Cleaning', emoji: '🧹', price: 299, hi: 'क्लीनिंग', en: 'Cleaning', descHi: 'बाथरूम, किचन और घर की सामान्य सफाई', descEn: 'Bathroom, kitchen & regular home cleaning' },
+  { value: 'Deep Cleaning', emoji: '✨', price: 899, hi: 'डीप क्लीनिंग', en: 'Deep Cleaning', descHi: 'पूरे घर, सोफा, गद्दे और किचन की डीप सफाई', descEn: 'Full home, sofa & kitchen deep cleaning' },
+  { value: 'Maid', emoji: '🏠', price: 299, hi: 'मेड / घर काम', en: 'Maid Help', descHi: 'झाड़ू, पोंछा, बर्तन और रोज़मर्रा का काम', descEn: 'Sweeping, mopping, utensils & house help' },
+  { value: 'Driver', emoji: '🚗', price: 499, hi: 'ड्राइवर', en: 'Driver', descHi: 'लोकल और बाहर के सफर के लिए अनुभवी ड्राइवर', descEn: 'Experienced driver for local & outstation trips' },
+  { value: 'Appliance Repair', emoji: '🔌', price: 299, hi: 'उपकरण रिपेयर', en: 'Appliances', descHi: 'फ्रिज, वाशिंग मशीन, RO और गीज़र रिपेयर', descEn: 'Fridge, washing machine, RO & geyser repair' }
 ];
 
 function escapeHtml(s){
@@ -461,13 +616,40 @@ function statusPill(st){
   return `<span class="${cls}">${escapeHtml(st)}</span>`;
 }
 
-// Render Visual Service Cards
+// =====================================================================
+// PWA SERVICE WORKER & INSTALL PROMPT
+// =====================================================================
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  $('installAppBtn').classList.remove('hidden');
+});
+$('installAppBtn').onclick = async () => {
+  if(!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $('installAppBtn').classList.add('hidden');
+};
+
+// =====================================================================
+// SERVICE CARDS & RATE PREVIEW
+// =====================================================================
 function renderServiceCards(){
   const selected = $('service').value;
-  $('serviceCards').innerHTML = SERVICE_CATALOG.map(s => `
+  const q = ($('srvSearch').value || '').trim().toLowerCase();
+  const filtered = SERVICE_CATALOG.filter(s =>
+    s.value.toLowerCase().includes(q) || s.hi.toLowerCase().includes(q) || s.en.toLowerCase().includes(q)
+  );
+
+  $('serviceCards').innerHTML = filtered.map(s => `
     <div class="srv-card ${s.value === selected ? 'selected' : ''}" data-srv="${escapeHtml(s.value)}">
-      <span class="emoji">${s.emoji}</span>
+      <div class="s-icon-box">${s.emoji}</div>
       <span class="sname">${escapeHtml(language === 'hi' ? s.hi : s.en)}</span>
+      <span class="sprice">₹${s.price} ${say('से शुरू', 'onwards')}</span>
     </div>
   `).join('');
 
@@ -478,11 +660,24 @@ function renderServiceCards(){
       $('custName').focus();
     };
   });
+
+  const activeSrv = SERVICE_CATALOG.find(s => s.value === selected) || SERVICE_CATALOG[0];
+  $('ratePreview').innerHTML = `
+    <div>
+      <div style="font-size:14px;font-weight:800;color:var(--navy)">${activeSrv.emoji} ${escapeHtml(language === 'hi' ? activeSrv.hi : activeSrv.en)}</div>
+      <div class="muted">${escapeHtml(language === 'hi' ? activeSrv.descHi : activeSrv.descEn)}</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:11px;color:var(--muted);font-weight:700">${say('शुरुआती विज़िट चार्ज', 'Starting Visit Fee')}</div>
+      <div style="font-size:18px;font-weight:950;color:var(--green)">₹${activeSrv.price}</div>
+    </div>
+  `;
 }
 
 $('service').addEventListener('change', renderServiceCards);
+$('srvSearch').addEventListener('input', renderServiceCards);
 
-// Language Toggle
+// Language Switch
 function tr(el){
   const hi = el.dataset.hi, en = el.dataset.en;
   if(hi && en) el.textContent = language === 'hi' ? hi : en;
@@ -495,7 +690,6 @@ $('lang').addEventListener('change', e => {
   if(currentUser) loadRole();
 });
 
-// Set default date = today
 $('date').value = new Date().toISOString().split('T')[0];
 
 // Tab Switching
@@ -507,12 +701,75 @@ async function activateTab(tabName){
   if(tabName === 'worker') await loadWorkerDashboard();
   if(tabName === 'admin' && currentRole === 'admin') await loadAllAdminData();
 }
-
 document.querySelectorAll('#tabs button').forEach(btn => {
   btn.addEventListener('click', () => activateTab(btn.dataset.tab));
 });
 
-// Password Recovery Panel
+// Admin Sub-Tabs
+document.querySelectorAll('#adminSubTabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#adminSubTabs button').forEach(b => b.classList.toggle('active', b === btn));
+    ['workers','quotes','bookings','finance'].forEach(s => {
+      $('adminSec-' + s).classList.toggle('hidden', s !== btn.dataset.admintab);
+    });
+  });
+});
+
+// Policy & Receipt Modals
+window.openPolicyModal = (type) => {
+  const isTerms = type === 'terms';
+  $('modalRoot').innerHTML = `
+    <div class="modal-bg" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box">
+        <div class="row" style="margin-bottom:10px">
+          <h3 style="margin:0">${isTerms ? '📜 WORPRO नियम व 30-दिन गारंटी' : '🔒 WORPRO प्राइवेसी पॉलिसी'}</h3>
+          <button class="secondary" style="padding:6px 11px" onclick="closeModal()">✕</button>
+        </div>
+        <div class="muted" style="line-height:1.7">
+          ${isTerms ? `
+            <p>1. WORPRO पर सभी पार्टनर्स का वेरिफिकेशन एडमिन द्वारा किया जाता है।</p>
+            <p>2. काम पूरा होने के बाद फाइनल बिल की मंजूरी एडमिन करता है ताकि कोई अतिरिक्त या गलत चार्ज न लगे।</p>
+            <p>3. किए गए काम पर 30 दिन की सर्विस सपोर्ट गारंटी मिलती है।</p>
+            <p>4. किसी भी शिकायत के लिए WhatsApp सहायता बटन से तुरंत संपर्क करें।</p>
+          ` : `
+            <p>1. आपका मोबाइल नंबर और पूरा पता पूरी तरह सुरक्षित रहता है।</p>
+            <p>2. यह जानकारी केवल आपके द्वारा बुक किए गए काम को पूरा करने के लिए संबंधित पार्टनर और एडमिन को दिखाई जाती है।</p>
+            <p>3. आपका डेटा किसी भी तीसरे पक्ष (Third Party) को बेचा नहीं जाता।</p>
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+};
+
+window.openReceiptModal = (id, service, worker, date, amount) => {
+  const upiUrl = `upi://pay?pa=${encodeURIComponent(BUSINESS_UPI_ID)}&pn=WORPRO&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent('WORPRO Booking ' + id)}`;
+  $('modalRoot').innerHTML = `
+    <div class="modal-bg" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box">
+        <div class="row" style="margin-bottom:12px">
+          <h3 style="margin:0">🧾 WORPRO Digital Receipt</h3>
+          <button class="secondary" style="padding:6px 11px" onclick="closeModal()">✕</button>
+        </div>
+        <div class="item" style="background:#f8fbff">
+          <div><b>Booking ID:</b> #${escapeHtml(String(id).slice(0,8))}</div>
+          <div><b>Service:</b> ${escapeHtml(service)}</div>
+          <div><b>Partner:</b> ${escapeHtml(worker)}</div>
+          <div><b>Date:</b> ${escapeHtml(date)}</div>
+          <hr style="margin:10px 0">
+          <div style="font-size:18px;font-weight:900;color:var(--green)">Total Payable: ₹${escapeHtml(amount)}</div>
+        </div>
+        <div class="actions">
+          <a href="${upiUrl}" class="btn-link success-btn" style="flex:1">💳 Pay ₹${escapeHtml(amount)} via UPI</a>
+          <button class="secondary" onclick="window.print()">🖨️ Print</button>
+        </div>
+      </div>
+    </div>
+  `;
+};
+window.closeModal = () => { $('modalRoot').innerHTML = ''; };
+
+// Password Recovery
 function showPasswordRecovery(){
   $('auth').classList.add('hidden');
   $('app').classList.add('hidden');
@@ -536,9 +793,7 @@ function showPasswordRecovery(){
     document.querySelector('main').prepend(panel);
     document.getElementById('recoveryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const pw = $('newPassword').value;
-      const cf = $('confirmPassword').value;
-      const out = $('recoveryMessage');
+      const pw = $('newPassword').value, cf = $('confirmPassword').value, out = $('recoveryMessage');
       if(pw.length < 8){ out.textContent = 'पासवर्ड कम से कम 8 अक्षर का रखें।'; return; }
       if(pw !== cf){ out.textContent = 'दोनों पासवर्ड एक जैसे नहीं हैं।'; return; }
       const { error } = await supabase.auth.updateUser({ password: pw });
@@ -552,7 +807,7 @@ function showPasswordRecovery(){
   panel.classList.remove('hidden');
 }
 
-// Session & Role
+// Session & Strict Admin Role Lock
 async function refreshSession(){
   if(!configured){
     $('setupNotice').classList.remove('hidden');
@@ -578,8 +833,6 @@ async function refreshSession(){
 }
 
 async function loadRole(){
-  const ADMIN_EMAIL = 'satya9721s@gmail.com'; // 👈 Yahan apna asli Email daalein
-
   const { data, error } = await supabase
     .from('profiles')
     .select('role,display_name')
@@ -591,13 +844,11 @@ async function loadRole(){
   currentRole = isAdmin ? 'admin' : (rawRole === 'admin' ? 'customer' : rawRole);
 
   $('roleText').textContent = say('भूमिका: ', 'Role: ') + currentRole.toUpperCase();
-
   $('adminTabBtn').classList.toggle('hidden', !isAdmin);
   $('adminData').classList.toggle('hidden', !isAdmin);
   $('adminLock').classList.toggle('hidden', isAdmin);
 }
 
-// Real-Time Subscription (Auto updates orders & worker dashboard)
 function setupRealtime(){
   if(!configured || realtimeSubscribed) return;
   realtimeSubscribed = true;
@@ -619,8 +870,7 @@ function setupRealtime(){
 // Auth Actions
 $('signupBtn').onclick = async () => {
   if(!configured) return message('Supabase सेटअप पूरा नहीं है।', true);
-  const email = $('email').value.trim();
-  const password = $('password').value;
+  const email = $('email').value.trim(), password = $('password').value;
   if(!email || password.length < 8) return message('ईमेल भरें और कम से कम 8 अक्षर का पासवर्ड रखें।', true);
   const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.href } });
   if(error) return message(error.message, true);
@@ -672,11 +922,25 @@ $('bookBtn').onclick = async () => {
   $('bookBtn').disabled = false;
   if(error) return message('बुकिंग सेव नहीं हुई: ' + error.message, true);
   $('details').value = '';
-  message('बुकिंग सफलतापूर्वक भेज दी गई! "मेरी बुकिंग" में स्टेटस देखें।');
+  message('बुकिंग सफलतापूर्वक भेज दी गई! "मेरी बुकिंग" में लाइव स्टेटस देखें।');
   await activateTab('orders');
 };
 
-// Customer Orders
+// Customer Orders with 4-Step Progress Bar + UPI Bill + Cancel
+function renderProgressTracker(st){
+  const s = String(st || '').toLowerCase();
+  if(s === 'cancelled') return `<div class="notice error" style="margin:8px 0;padding:8px 12px">❌ यह बुकिंग रद्द (Cancelled) कर दी गई है।</div>`;
+  const step = s === 'completed' ? 4 : ['accepted','in_progress'].includes(s) ? 2 : 1;
+  return `
+    <div class="tracker">
+      <div class="t-step ${step >= 1 ? 'done' : ''}">1. Booked</div>
+      <div class="t-step ${step >= 2 ? (step === 2 ? 'active' : 'done') : ''}">2. Assigned</div>
+      <div class="t-step ${step >= 3 ? 'done' : (s === 'in_progress' ? 'active' : '')}">3. Working</div>
+      <div class="t-step ${step >= 4 ? 'done' : ''}">4. Completed</div>
+    </div>
+  `;
+}
+
 async function loadOrders(){
   if(!configured || !currentUser) return;
   $('ordersList').textContent = 'बुकिंग लोड हो रही हैं...';
@@ -691,23 +955,50 @@ async function loadOrders(){
 
   const { data: workerData } = await supabase.rpc('get_customer_booking_workers');
   const workerMap = {};
-  (workerData || []).forEach(w => { workerMap[w.booking_id] = w.worker_name; });
+  (workerData || []).forEach(w => { workerMap[w.booking_id] = w; });
 
   $('ordersList').innerHTML = data?.length
-    ? data.map(o => `
-      <div class="item">
-        <div class="row">
-          <b>${escapeHtml(o.service_name)}</b>
-          ${statusPill(o.status)}
-        </div>
-        <div class="muted" style="margin-top:4px">📅 ${escapeHtml(o.service_date || 'तारीख तय नहीं')} • ID: ${escapeHtml(String(o.id).slice(0,8))}</div>
-        <div style="margin-top:6px;font-size:13.5px">${escapeHtml(o.work_details || '')}</div>
-        <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--navy)">
-          🛠️ पार्टनर: ${escapeHtml(workerMap[o.id] || 'जल्द ही वर्कर नियुक्त होगा...')}
-        </div>
-      </div>
-    `).join('')
+    ? data.map(o => {
+        const wInfo = workerMap[o.id];
+        const wName = wInfo?.worker_name || 'जल्द ही वर्कर नियुक्त होगा...';
+        const approvedAmt = wInfo?.approved_amount;
+        const srvObj = SERVICE_CATALOG.find(x => x.value === o.service_name);
+        const estAmt = approvedAmt || srvObj?.price || 199;
+
+        return `
+          <div class="item">
+            <div class="row">
+              <b>${srvObj?.emoji || '🛠️'} ${escapeHtml(o.service_name)}</b>
+              ${statusPill(o.status)}
+            </div>
+            <div class="muted" style="margin-top:4px">📅 ${escapeHtml(o.service_date || 'तारीख तय नहीं')} • ID: #${escapeHtml(String(o.id).slice(0,8))}</div>
+            ${renderProgressTracker(o.status)}
+            <div style="font-size:13.5px;margin-top:4px">${escapeHtml(o.work_details || '')}</div>
+            <div style="margin-top:8px;font-size:13px;font-weight:750;color:var(--navy)">
+              🛠️ पार्टनर: ${escapeHtml(wName)}
+            </div>
+            <div class="actions">
+              ${o.status === 'new' ? `<button class="warn" style="padding:8px 12px;font-size:12px" data-cancel-bk="${escapeHtml(o.id)}">❌ Cancel Booking</button>` : ''}
+              ${o.status === 'completed' ? `<button class="success-btn" style="padding:8px 13px;font-size:12px" onclick="openReceiptModal('${escapeHtml(o.id)}','${escapeHtml(o.service_name)}','${escapeHtml(wName)}','${escapeHtml(o.service_date || '')}','${escapeHtml(estAmt)}')">🧾 बिल देखें / UPI Pay (₹${escapeHtml(estAmt)})</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')
     : 'अभी कोई बुकिंग नहीं है।';
+
+  $('ordersList').querySelectorAll('[data-cancel-bk]').forEach(btn => {
+    btn.onclick = async () => {
+      if(!confirm('क्या आप यह बुकिंग रद्द (Cancel) करना चाहते हैं?')) return;
+      btn.disabled = true;
+      const { error } = await supabase.from('bookings').update({ status: 'cancelled' }).eq('id', btn.dataset.cancelBk).eq('customer_id', currentUser.id).eq('status', 'new');
+      if(error){
+        btn.disabled = false;
+        return message('रद्द नहीं हो सका (डेटाबेस अनुमति जांचें): ' + error.message, true);
+      }
+      message('बुकिंग रद्द कर दी गई।');
+      await loadOrders();
+    };
+  });
 }
 $('refreshBtn').onclick = loadOrders;
 
@@ -729,7 +1020,7 @@ $('workerApply').onclick = async () => {
   const { error } = await supabase.from('worker_applications').insert(payload);
   $('workerApply').disabled = false;
   if(error) return message('रजिस्ट्रेशन सेव नहीं हुआ: ' + error.message, true);
-  message('वर्कर आवेदन भेज दिया गया! एडमिन की मंजूरी के बाद डैशबोर्ड खुल जाएगा।');
+  message('वर्कर आवेदन भेज दिया गया! एडमिन मंजूरी के बाद डैशबोर्ड खुल जाएगा।');
   await loadWorkerDashboard();
 };
 
@@ -764,13 +1055,12 @@ async function loadWorkerDashboard(fromRealtime = false){
 
   if(app.status === 'rejected'){
     $('workerStatusBanner').className = 'notice error';
-    $('workerStatusBanner').textContent = '❌ आपका वर्कर आवेदन अस्वीकार कर दिया गया है। अधिक जानकारी के लिए एडमिन से संपर्क करें।';
+    $('workerStatusBanner').textContent = '❌ आपका वर्कर आवेदन अस्वीकार कर दिया गया है।';
     $('workerRegBox').classList.add('hidden');
     $('workerDashboard').classList.add('hidden');
     return;
   }
 
-  // Approved Worker
   $('workerStatusBanner').classList.add('hidden');
   $('workerRegBox').classList.add('hidden');
   $('workerDashboard').classList.remove('hidden');
@@ -818,7 +1108,7 @@ async function loadAvailableBookings(fromRealtime = false){
       btn.disabled = true;
       const { error } = await supabase.rpc('accept_booking', { p_booking_id: btn.dataset.acceptBooking });
       if(error){ btn.disabled = false; return message('बुकिंग स्वीकार नहीं हुई: ' + error.message, true); }
-      message('बुकिंग आपको मिल गई है! नीचे "मेरा चालू काम" देखें।');
+      message('बुकिंग आपको मिल गई है!');
       await loadWorkerDashboard();
     };
   });
@@ -851,17 +1141,19 @@ async function loadActiveWorkerJob(){
   const { data: details, error: detailsError } = await supabase.rpc('get_assigned_booking_details', { p_assignment_id: job.id });
   if(detailsError){ box.textContent = 'काम की जानकारी नहीं मिली: ' + detailsError.message; return; }
   const info = Array.isArray(details) ? details[0] : details;
+  const addr = info?.customer_address || info?.address || '';
 
   box.innerHTML = `
-    <div class="item" style="border-color:var(--blue);background:#f5f9ff">
+    <div class="item" style="border:1.5px solid var(--blue);background:#f5f9ff">
       <div class="row">
         <b>ग्राहक: ${escapeHtml(info?.customer_name || '—')}</b>
         ${statusPill(job.status)}
       </div>
-      <div style="margin-top:6px">📞 फोन: <a href="tel:${escapeHtml(info?.customer_phone || '')}" style="font-weight:800;color:var(--blue)">${escapeHtml(info?.customer_phone || '—')}</a></div>
-      <div style="margin-top:4px">📍 पता: ${escapeHtml(info?.customer_address || info?.address || '—')}</div>
+      <div style="margin-top:6px">📍 पता: ${escapeHtml(addr || '—')}</div>
       <div style="margin-top:4px">🔧 काम: ${escapeHtml(info?.work_details || '—')}</div>
       <div class="actions">
+        ${info?.customer_phone ? `<a class="btn-link secondary" href="tel:${escapeHtml(info.customer_phone)}">📞 कॉल करें</a>` : ''}
+        ${addr ? `<a class="btn-link secondary" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(addr)}">🗺️ Google Map</a>` : ''}
         <button class="success-btn" id="completeWorkerJobBtn">🏁 काम पूरा हुआ</button>
       </div>
     </div>
@@ -888,6 +1180,14 @@ async function loadCompletedWorkerJobs(){
     .limit(50);
 
   if(error){ box.textContent = 'रिकॉर्ड लोड नहीं हुए: ' + error.message; return; }
+
+  const totalEarned = (data || []).reduce((s, j) => s + Number(j.worker_share_amount || 0), 0);
+  $('workerKpis').innerHTML = `
+    <div class="kpi"><div class="k-label">New Requests</div><div class="k-val">${lastAvailableCount < 0 ? 0 : lastAvailableCount}</div></div>
+    <div class="kpi"><div class="k-label">Completed Jobs</div><div class="k-val">${data?.length || 0}</div></div>
+    <div class="kpi green"><div class="k-label">Total Kamai (70%)</div><div class="k-val">₹${totalEarned.toFixed(0)}</div></div>
+  `;
+
   if(!data || !data.length){ box.textContent = 'अभी कोई रिकॉर्ड नहीं है।'; return; }
 
   box.innerHTML = data.map(job => `
@@ -923,9 +1223,9 @@ async function loadCompletedWorkerJobs(){
 }
 $('workerRefreshBtn').onclick = () => loadWorkerDashboard(false);
 
-// ==========================================
-// ADMIN MASTER CONTROL
-// ==========================================
+// =====================================================================
+// ADMIN MASTER CONTROL + SEARCH + CSV EXPORT
+// =====================================================================
 async function loadWorkerApplications(){
   const { data, error } = await supabase
     .from('worker_applications')
@@ -955,17 +1255,10 @@ async function loadWorkerApplications(){
 
   $('workerAdminList').querySelectorAll('[data-worker-action]').forEach(btn => {
     btn.onclick = async () => {
-      const id = btn.dataset.workerId;
-      const newStatus = btn.dataset.workerAction;
+      const id = btn.dataset.workerId, newStatus = btn.dataset.workerAction;
       if(!confirm(newStatus === 'approved' ? 'क्या इस वर्कर को मंजूरी देनी है?' : 'क्या आवेदन अस्वीकार करना है?')) return;
       btn.disabled = true;
-      const { data: upd, error } = await supabase
-        .from('worker_applications')
-        .update({ status: newStatus })
-        .eq('id', id)
-        .eq('status', 'pending')
-        .select('id')
-        .maybeSingle();
+      const { data: upd, error } = await supabase.from('worker_applications').update({ status: newStatus }).eq('id', id).eq('status', 'pending').select('id').maybeSingle();
       if(error || !upd){ btn.disabled = false; return message('अपडेट नहीं हुआ: ' + (error?.message || 'Permission error'), true); }
       message(newStatus === 'approved' ? 'वर्कर Approved हो गया!' : 'वर्कर आवेदन Reject हो गया।');
       await loadAllAdminData();
@@ -984,8 +1277,8 @@ async function loadPendingWorkerQuotes(){
     .order('created_at', { ascending: false })
     .limit(100);
 
-  if(error){ box.textContent = 'कीमतें लोड नहीं हुईं: ' + error.message; return; }
-  if(!data || !data.length){ box.textContent = 'अभी कोई नई कीमत मंजूरी के लिए नहीं आई है।'; return; }
+  if(error){ box.textContent = 'कीमतें लोड नहीं हुईं: ' + error.message; return 0; }
+  if(!data || !data.length){ box.textContent = 'अभी कोई नई कीमत मंजूरी के लिए नहीं आई है।'; return 0; }
 
   box.innerHTML = data.map(job => `
     <div class="item">
@@ -1012,6 +1305,7 @@ async function loadPendingWorkerQuotes(){
       await loadAllAdminData();
     };
   });
+  return data.length;
 }
 
 async function loadAdminFinance(){
@@ -1025,6 +1319,7 @@ async function loadAdminFinance(){
     .limit(100);
 
   if(error){ box.textContent = 'हिसाब नहीं मिला: ' + error.message; return { totalAmount: 0, totalWorpro: 0 }; }
+  cachedAdminFinance = data || [];
   if(!data || !data.length){ box.textContent = 'अभी कोई मंजूर कीमत उपलब्ध नहीं है।'; return { totalAmount: 0, totalWorpro: 0 }; }
 
   const workerIds = [...new Set(data.map(j => j.worker_id))];
@@ -1052,30 +1347,15 @@ async function loadAdminFinance(){
   return { totalAmount, totalWorpro };
 }
 
-async function loadAllAdminData(){
-  if(currentRole !== 'admin') return message('अनुमति नहीं है।', true);
-  const workers = await loadWorkerApplications();
-  await loadPendingWorkerQuotes();
-  const finance = await loadAdminFinance();
-
-  const { data: bookings, error } = await supabase
-    .from('admin_booking_view')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
-
-  if(error){ $('adminList').textContent = 'बुकिंग डेटा नहीं मिला: ' + error.message; return; }
-
-  const pendingWorkers = workers.filter(w => w.status === 'pending').length;
-  $('adminStats').innerHTML = `
-    <div class="kpi"><div class="k-label">Total Bookings</div><div class="k-val">${bookings?.length || 0}</div></div>
-    <div class="kpi orange"><div class="k-label">Pending Workers</div><div class="k-val">${pendingWorkers}</div></div>
-    <div class="kpi"><div class="k-label">Total Billing</div><div class="k-val">₹${finance.totalAmount.toFixed(0)}</div></div>
-    <div class="kpi green"><div class="k-label">WORPRO Profit (30%)</div><div class="k-val">₹${finance.totalWorpro.toFixed(0)}</div></div>
-  `;
-
-  $('adminList').innerHTML = bookings?.length
-    ? bookings.map(o => `
+function renderAdminBookingsList(){
+  const q = ($('adminBookingSearch').value || '').trim().toLowerCase();
+  const filtered = cachedAdminBookings.filter(o =>
+    (o.service_name || '').toLowerCase().includes(q) ||
+    (o.customer_name || '').toLowerCase().includes(q) ||
+    (o.customer_phone || '').toLowerCase().includes(q)
+  );
+  $('adminList').innerHTML = filtered.length
+    ? filtered.map(o => `
       <div class="item">
         <div class="row">
           <b>${escapeHtml(o.service_name)} — ${escapeHtml(o.customer_name)}</b>
@@ -1087,7 +1367,45 @@ async function loadAllAdminData(){
     `).join('')
     : 'कोई बुकिंग नहीं मिली।';
 }
+$('adminBookingSearch').addEventListener('input', renderAdminBookingsList);
+
+async function loadAllAdminData(){
+  if(currentRole !== 'admin') return message('अनुमति नहीं है।', true);
+  const workers = await loadWorkerApplications();
+  const pendingQuotesCount = await loadPendingWorkerQuotes();
+  const finance = await loadAdminFinance();
+
+  const { data: bookings, error } = await supabase
+    .from('admin_booking_view')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(100);
+
+  if(error){ $('adminList').textContent = 'बुकिंग डेटा नहीं मिला: ' + error.message; return; }
+  cachedAdminBookings = bookings || [];
+
+  const pendingWorkers = workers.filter(w => w.status === 'pending').length;
+  $('adminStats').innerHTML = `
+    <div class="kpi"><div class="k-label">Total Bookings</div><div class="k-val">${cachedAdminBookings.length}</div></div>
+    <div class="kpi orange"><div class="k-label">Pending Workers / Quotes</div><div class="k-val">${pendingWorkers} / ${pendingQuotesCount}</div></div>
+    <div class="kpi"><div class="k-label">Total Billing</div><div class="k-val">₹${finance.totalAmount.toFixed(0)}</div></div>
+    <div class="kpi green"><div class="k-label">WORPRO Profit (30%)</div><div class="k-val">₹${finance.totalWorpro.toFixed(0)}</div></div>
+  `;
+  renderAdminBookingsList();
+}
 $('loadAdmin').onclick = loadAllAdminData;
+
+$('exportCsvBtn').onclick = () => {
+  if(!cachedAdminBookings.length) return message('डाउनलोड करने के लिए कोई बुकिंग डेटा नहीं है।', true);
+  const rows = [['Service','Customer','Phone','Date','Status','Work Details']];
+  cachedAdminBookings.forEach(b => rows.push([b.service_name, b.customer_name, b.customer_phone, b.service_date || '', b.status, (b.work_details || '').replace(/\n/g,' ')]));
+  const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `worpro-bookings-${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+};
 
 // Boot
 renderServiceCards();
@@ -1107,4 +1425,4 @@ if(window.location.hash.includes('type=recovery') || window.location.search.incl
 }
 </script>
 </body>
- </html>
+  </html>

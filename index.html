@@ -955,12 +955,14 @@ async function loadOrders(){
 
   const { data: workerData } = await supabase.rpc('get_customer_booking_workers');
   const workerMap = {};
-  (workerData || []).forEach(w => { workerMap[w.booking_id] = w; });
+  (workerData || []).forEach(w => { workerMap[String(w.booking_id)] = w; });
 
   $('ordersList').innerHTML = data?.length
     ? data.map(o => {
-        const wInfo = workerMap[o.id];
+        const wInfo = workerMap[String(o.id)];
         const wName = wInfo?.worker_name || 'जल्द ही वर्कर नियुक्त होगा...';
+        const wPhone = wInfo?.worker_phone || '';
+        const wArea = wInfo?.worker_area ? ` (${wInfo.worker_area})` : '';
         const approvedAmt = wInfo?.approved_amount;
         const srvObj = SERVICE_CATALOG.find(x => x.value === o.service_name);
         const estAmt = approvedAmt || srvObj?.price || 199;
@@ -975,9 +977,11 @@ async function loadOrders(){
             ${renderProgressTracker(o.status)}
             <div style="font-size:13.5px;margin-top:4px">${escapeHtml(o.work_details || '')}</div>
             <div style="margin-top:8px;font-size:13px;font-weight:750;color:var(--navy)">
-              🛠️ पार्टनर: ${escapeHtml(wName)}
+              🛠️ पार्टनर: ${escapeHtml(wName + wArea)}
+              ${wPhone ? `<div class="muted" style="margin-top:2px">📞 ${escapeHtml(wPhone)}</div>` : ''}
             </div>
             <div class="actions">
+              ${wPhone ? `<a class="btn-link secondary" style="padding:8px 13px;font-size:12px" href="tel:${escapeHtml(wPhone)}">📞 पार्टनर को कॉल करें</a>` : ''}
               ${o.status === 'new' ? `<button class="warn" style="padding:8px 12px;font-size:12px" data-cancel-bk="${escapeHtml(o.id)}">❌ Cancel Booking</button>` : ''}
               ${o.status === 'completed' ? `<button class="success-btn" style="padding:8px 13px;font-size:12px" onclick="openReceiptModal('${escapeHtml(o.id)}','${escapeHtml(o.service_name)}','${escapeHtml(wName)}','${escapeHtml(o.service_date || '')}','${escapeHtml(estAmt)}')">🧾 बिल देखें / UPI Pay (₹${escapeHtml(estAmt)})</button>` : ''}
             </div>

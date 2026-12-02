@@ -11,7 +11,7 @@
 <title>WORPRO — Professional Home Services</title>
 <style>
 :root{
-  --navy:#071f4d;--navy2:#0c3175;--blue:#075bd8;--blue2:#1d80ff;--orange:#ff7100;
+  --navy:#071f4d;--blue:#075bd8;--blue2:#1d80ff;--orange:#ff7100;
   --bg:#f1f5fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;
   --line:#e2e8f0;--red:#b42318;--green:#067647;--amber:#b45309;
   --shadow:0 14px 36px rgba(7,31,77,.07);
@@ -28,8 +28,6 @@ body{
   color:var(--text);
   font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-
-/* HEADER & BRANDING */
 header{
   position:relative;overflow:hidden;color:#fff;padding:18px 16px 26px;
   background:linear-gradient(125deg,#05193d 0%,#083482 52%,#0c68eb 100%);
@@ -71,10 +69,7 @@ header .wrap,main{max-width:1100px;margin:auto;position:relative;z-index:1}
 .live-dot i{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
 
-/* TRUST HERO STRIP */
-.trust-strip{
-  display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;
-}
+.trust-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .trust-chip{
   display:inline-flex;align-items:center;gap:6px;
   background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
@@ -91,15 +86,10 @@ h3{font-size:16px;margin:0 0 10px;color:var(--navy);font-weight:800}
 .muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 
-/* KPI CARDS */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .kpi{
   background:linear-gradient(145deg,#ffffff,#f8fbff);border:1px solid var(--line);
   border-radius:18px;padding:16px;position:relative;overflow:hidden;
-}
-.kpi:after{
-  content:"";position:absolute;right:-14px;top:-14px;width:54px;height:54px;border-radius:50%;
-  background:rgba(7,91,216,.06);
 }
 .kpi .k-label{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .kpi .k-val{font-size:24px;font-weight:950;color:var(--navy);margin-top:5px}
@@ -116,6 +106,37 @@ input:focus,select:focus,textarea:focus{
 }
 textarea{min-height:82px;resize:vertical}
 
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:52px}
+.pass-eye{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  background:#e2e8f0;color:#334155;box-shadow:none;padding:6px 10px;font-size:12px;border-radius:8px;
+}
+
+/* ROLE PICKER ON AUTH */
+.role-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.role-opt{
+  border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;
+  background:#f8fafc;color:var(--navy);box-shadow:none;cursor:pointer;transition:all .16s;
+}
+.role-opt.active{
+  border-color:var(--blue);background:#eff6ff;color:var(--blue);
+  box-shadow:0 6px 16px rgba(7,91,216,.14);
+}
+.role-opt .r-icon{font-size:26px;display:block;margin-bottom:4px}
+.role-opt .r-title{font-size:14px;font-weight:850;display:block}
+.role-opt .r-sub{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-top:2px}
+
+/* ₹25 FEE GATE CARD */
+.fee-box{
+  border:2px solid #fdba74;background:linear-gradient(145deg,#fffaf5,#fff3e6);
+  border-radius:20px;padding:20px;margin:10px 0;
+}
+.upi-pill{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px dashed #fb923c;
+  padding:8px 14px;border-radius:12px;font-weight:800;font-size:13.5px;color:var(--navy);
+}
+
 button,.btn-link{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
   border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer;
@@ -131,7 +152,6 @@ button.warn{background:#fff0ed;color:var(--red);box-shadow:none;border:1px solid
 button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 
-/* MAIN TABS & SUB-TABS */
 .tabs{
   display:flex;gap:7px;margin:0 0 16px;padding:6px;overflow-x:auto;
   background:#e3ecf9;border:1px solid #d2e0f6;border-radius:16px;
@@ -148,7 +168,6 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 }
 .subtabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 
-/* VISUAL SERVICE CARDS + RATE BADGE */
 .search-wrap{position:relative;margin-bottom:14px}
 .search-wrap input{padding-left:40px;background:#fff;border-radius:14px}
 .search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6}
@@ -173,17 +192,13 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   color:var(--green);background:#dcfce7;padding:3px 8px;border-radius:99px;
 }
 
-/* RATE CARD PREVIEW BOX */
 .rate-preview{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
   background:linear-gradient(110deg,#f0f7ff,#eef2ff);border:1px solid #c7d9ff;
   border-radius:16px;padding:14px 16px;margin-bottom:16px;
 }
 
-/* 4-STEP ORDER TRACKER */
-.tracker{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px;
-}
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 8px}
 .t-step{
   text-align:center;padding:7px 4px;border-radius:10px;background:#f1f5f9;
   font-size:10.5px;font-weight:700;color:#64748b;border:1px solid transparent;
@@ -203,27 +218,16 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .item{border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px;background:#fcfdff}
 .item:last-child{margin-bottom:0}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-#auth{max-width:680px;margin:20px auto}
+#auth{max-width:600px;margin:20px auto}
 #userEmail{overflow-wrap:anywhere}
 #status{padding:9px 13px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:12px}
 
-/* RATING STARS */
-.star-row{display:inline-flex;gap:4px;align-items:center;margin-top:6px}
-.star-btn{
-  background:#fffbeb;color:#d97706;border:1px solid #fde68a;box-shadow:none;
-  padding:5px 9px;font-size:12px;border-radius:8px;
-}
-.star-btn:hover{background:#f59e0b;color:#fff}
-
-/* FLOATING WHATSAPP HELP + MODALS */
 .wa-float{
   position:fixed;bottom:18px;left:18px;z-index:900;
   display:inline-flex;align-items:center;gap:8px;text-decoration:none;
   background:#16a34a;color:#fff;font-weight:800;font-size:13px;
   padding:11px 16px;border-radius:99px;box-shadow:0 10px 26px rgba(22,163,74,.35);
 }
-.wa-float:hover{filter:brightness(1.06);transform:translateY(-1px)}
-
 .modal-bg{
   position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);
   z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;
@@ -232,7 +236,6 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   background:#fff;border-radius:22px;max-width:480px;width:100%;padding:22px;
   max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);
 }
-
 .footer{text-align:center;color:#64748b;font-size:12px;padding:18px 10px}
 .footer a{color:var(--blue);font-weight:700;cursor:pointer;text-decoration:underline;margin:0 6px}
 
@@ -294,26 +297,47 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
   <div id="message" class="notice hidden" role="status"></div>
 
-  <!-- AUTH SECTION -->
+  <!-- AUTH SECTION WITH CUSTOMER / WORKER PICKER -->
   <section id="auth" class="card">
-    <h2 data-hi="लॉगिन / नया अकाउंट बनाएँ" data-en="Login / Create Account">लॉगिन / नया अकाउंट बनाएँ</h2>
-    <p class="muted" style="margin-top:-8px;margin-bottom:14px" data-hi="ग्राहक, वर्कर या एडमिन — अपने ईमेल से लॉगिन करें" data-en="Customer, Worker or Admin — sign in with your email">ग्राहक, वर्कर या एडमिन — अपने ईमेल से लॉगिन करें</p>
+    <h2 data-hi="आप किस रूप में लॉगिन करना चाहते हैं?" data-en="How do you want to sign in?">आप किस रूप में लॉगिन करना चाहते हैं?</h2>
+
+    <div class="role-picker">
+      <button type="button" id="rolePickCustomer" class="role-opt active">
+        <span class="r-icon">👤</span>
+        <span class="r-title" data-hi="ग्राहक (Customer)" data-en="Customer">ग्राहक (Customer)</span>
+        <span class="r-sub" data-hi="घर का काम बुक करें" data-en="Book home services">घर का काम बुक करें</span>
+      </button>
+      <button type="button" id="rolePickWorker" class="role-opt">
+        <span class="r-icon">🛠️</span>
+        <span class="r-title" data-hi="वर्कर पार्टनर (Worker)" data-en="Worker Partner">वर्कर पार्टनर (Worker)</span>
+        <span class="r-sub" data-hi="कामाई करें (₹25 रजिस्ट्रेशन)" data-en="Earn money (₹25 fee)">कामाई करें (₹25 रजिस्ट्रेशन)</span>
+      </button>
+    </div>
+
+    <div id="workerFeeHint" class="notice hidden" style="margin-top:0">
+      💡 <b>वर्कर पार्टनर ध्यान दें:</b> पहले अपना ईमेल/पासवर्ड डालकर लॉगिन या नया अकाउंट बनाएँ। उसके बाद ₹25 रजिस्ट्रेशन फीस जमा करते ही आपका वर्कर डैशबोर्ड खुल जाएगा।
+    </div>
+
     <div class="grid">
       <div>
         <label data-hi="ईमेल" data-en="Email">ईमेल</label>
-        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <input id="email" type="email" autocomplete="email" placeholder="you@gmail.com">
       </div>
       <div>
-        <label data-hi="पासवर्ड" data-en="Password">पासवर्ड</label>
-        <input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="कम से कम 8 अक्षर">
+        <label data-hi="पासवर्ड (कम से कम 8 अक्षर)" data-en="Password (min 8 chars)">पासवर्ड (कम से कम 8 अक्षर)</label>
+        <div class="pass-wrap">
+          <input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="कम से कम 8 अक्षर">
+          <button type="button" id="togglePassBtn" class="pass-eye">👁️</button>
+        </div>
       </div>
     </div>
+
     <div class="actions">
       <button id="loginBtn" data-hi="लॉगिन करें" data-en="Login">लॉगिन करें</button>
       <button id="signupBtn" class="secondary" data-hi="नया अकाउंट बनाएँ" data-en="Create account">नया अकाउंट बनाएँ</button>
       <button id="resetPasswordBtn" class="secondary" data-hi="पासवर्ड भूल गए?" data-en="Forgot password?">पासवर्ड भूल गए?</button>
     </div>
-    <div class="muted" style="margin-top:10px" data-hi="सुरक्षा के लिए अपना असली पासवर्ड किसी से साझा न करें।" data-en="Never share your password with anyone.">सुरक्षा के लिए अपना असली पासवर्ड किसी से साझा न करें।</div>
+    <div class="muted" style="margin-top:10px" data-hi="एडमिन अपने एडमिन ईमेल से लॉगिन करें। किसी के साथ पासवर्ड साझा न करें।" data-en="Admin can sign in with the Admin email. Never share your password.">एडमिन अपने एडमिन ईमेल से लॉगिन करें। किसी के साथ पासवर्ड साझा न करें।</div>
   </section>
 
   <!-- MAIN LOGGED IN APP -->
@@ -325,15 +349,15 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div id="roleText" class="muted" style="font-weight:800;color:var(--blue)"></div>
       </div>
       <div class="row">
-        <span class="pill">WORPRO PRO</span>
+        <span class="pill">WORPRO</span>
         <button id="logoutBtn" class="secondary hidden" style="padding:9px 14px;font-size:13px" data-hi="लॉगआउट" data-en="Logout">लॉगआउट</button>
       </div>
     </div>
 
     <div class="tabs" id="tabs">
-      <button class="active" data-tab="customer" data-hi="🏠 सर्विस बुक करें" data-en="🏠 Book Service">🏠 सर्विस बुक करें</button>
-      <button data-tab="orders" data-hi="📋 मेरी बुकिंग" data-en="📋 My Bookings">📋 मेरी बुकिंग</button>
-      <button data-tab="worker" data-hi="🛠️ वर्कर पैनल" data-en="🛠️ Worker Panel">🛠️ वर्कर पैनल</button>
+      <button id="custTabBtn" class="active" data-tab="customer" data-hi="🏠 सर्विस बुक करें" data-en="🏠 Book Service">🏠 सर्विस बुक करें</button>
+      <button id="ordersTabBtn" data-tab="orders" data-hi="📋 मेरी बुकिंग" data-en="📋 My Bookings">📋 मेरी बुकिंग</button>
+      <button id="workerTabBtn" data-tab="worker" data-hi="🛠️ वर्कर पैनल" data-en="🛠️ Worker Panel">🛠️ वर्कर पैनल</button>
       <button id="adminTabBtn" class="hidden" data-tab="admin" data-hi="🛡️ एडमिन पैनल" data-en="🛡️ Admin Panel">🛡️ एडमिन पैनल</button>
     </div>
 
@@ -347,7 +371,6 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       </div>
 
       <div id="serviceCards" class="srv-grid"></div>
-
       <div id="ratePreview" class="rate-preview"></div>
 
       <h3 data-hi="बुकिंग की जानकारी भरें" data-en="Enter Booking Details">बुकिंग की जानकारी भरें</h3>
@@ -391,7 +414,6 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <div class="actions">
         <button id="bookBtn" data-hi="✅ बुकिंग कन्फर्म करें" data-en="✅ Confirm Booking">✅ बुकिंग कन्फर्म करें</button>
       </div>
-      <div class="muted" style="margin-top:10px" data-hi="सुरक्षा: आपका फोन नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।" data-en="Privacy: Your phone & address are only shared with your assigned worker and admin.">सुरक्षा: आपका फोन नंबर और पूरा पता केवल काम स्वीकार करने वाले वर्कर और एडमिन को ही दिखेगा।</div>
     </section>
 
     <!-- TAB 2: MY ORDERS -->
@@ -403,13 +425,14 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <div id="ordersList" class="muted">बुकिंग लोड हो रही हैं...</div>
     </section>
 
-    <!-- TAB 3: WORKER PANEL -->
+    <!-- TAB 3: WORKER PANEL (REG -> ₹25 FEE PAYMENT -> DASHBOARD) -->
     <section id="tab-worker" class="card hidden">
       <div id="workerStatusBanner" class="hidden"></div>
 
+      <!-- STEP A: WORKER REGISTRATION -->
       <div id="workerRegBox">
-        <h2 data-hi="वर्कर पार्टनर रजिस्ट्रेशन" data-en="Worker Partner Registration">वर्कर पार्टनर रजिस्ट्रेशन</h2>
-        <div class="notice" data-hi="₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको लाइव बुकिंग मिलना शुरू होंगी।" data-en="₹25 registration record is kept. Once approved by Admin, you will receive live bookings.">₹25 रजिस्ट्रेशन फीस का रिकॉर्ड रखा जाएगा। एडमिन मंजूरी के बाद आपको लाइव बुकिंग मिलना शुरू होंगी।</div>
+        <h2 data-hi="वर्कर पार्टनर रजिस्ट्रेशन (Step 1/2)" data-en="Worker Registration (Step 1/2)">वर्कर पार्टनर रजिस्ट्रेशन (Step 1/2)</h2>
+        <div class="notice" data-hi="अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस पे करने के बाद आपका डैशबोर्ड खुल जाएगा।" data-en="Fill your details. In next step, pay ₹25 registration fee to unlock your dashboard.">अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस पे करने के बाद आपका डैशबोर्ड खुल जाएगा।</div>
         <div class="grid">
           <div><label data-hi="पूरा नाम" data-en="Full name">पूरा नाम</label><input id="workerName" maxlength="100"></div>
           <div><label data-hi="मोबाइल नंबर" data-en="Phone number">मोबाइल नंबर</label><input id="workerPhone" inputmode="tel" maxlength="15"></div>
@@ -434,11 +457,33 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <label data-hi="काम करने का इलाका" data-en="Service Area">काम करने का इलाका</label>
         <input id="workerArea" maxlength="150" placeholder="जैसे: सेक्टर 18, नोएडा">
         <div class="actions">
-          <button id="workerApply" data-hi="रजिस्ट्रेशन भेजें" data-en="Submit Registration">रजिस्ट्रेशन भेजें</button>
+          <button id="workerApply" data-hi="आगे बढ़ें (₹25 फीस पे करें) →" data-en="Proceed to ₹25 Fee →">आगे बढ़ें (₹25 फीस पे करें) →</button>
         </div>
-        <div id="workerState" class="muted" style="margin-top:8px"></div>
       </div>
 
+      <!-- STEP B: ₹25 REGISTRATION FEE GATE -->
+      <div id="workerFeeBox" class="fee-box hidden">
+        <h2 style="margin-bottom:6px">💳 ₹25 वर्कर रजिस्ट्रेशन फीस (Step 2/2)</h2>
+        <p class="muted" style="margin-top:0">WORPRO पार्टनर डैशबोर्ड चालू करने के लिए एक बार <b>₹25</b> फीस जमा करें। पेमेंट वेरिफाई होते ही डैशबोर्ड अपने-आप खुल जाएगा!</p>
+
+        <div class="row" style="margin:12px 0">
+          <div class="upi-pill">UPI ID: <span id="upiDisplayText"></span></div>
+          <button type="button" id="copyUpiBtn" class="secondary" style="padding:8px 13px;font-size:12px">📋 Copy UPI ID</button>
+        </div>
+
+        <div class="actions" style="margin-bottom:14px">
+          <a id="upiPayFeeLink" class="btn-link orange-btn" href="#">📲 Pay ₹25 via UPI App (GPay / PhonePe)</a>
+          <a id="waFeeProofLink" class="btn-link success-btn" target="_blank" rel="noopener" href="#">💬 पेमेंट स्क्रीनशॉट WhatsApp भेजें</a>
+        </div>
+
+        <label>पेमेंट करने के बाद 12-अंक का UTR / Transaction ID लिखें:</label>
+        <div class="row" style="align-items:stretch">
+          <input id="feeUtrInput" style="flex:1;background:#fff" maxlength="40" placeholder="जैसे: 432198765432">
+          <button type="button" id="submitFeeBtn" class="success-btn">✅ मैंने ₹25 पे कर दिए</button>
+        </div>
+      </div>
+
+      <!-- STEP C: UNLOCKED WORKER DASHBOARD -->
       <div id="workerDashboard" class="hidden">
         <div class="row" style="margin-bottom:12px">
           <div>
@@ -481,36 +526,23 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div id="adminStats" class="kpi-grid"></div>
 
         <div class="subtabs" id="adminSubTabs">
-          <button class="active" data-admintab="workers" data-hi="🪪 वर्कर रिक्वेस्ट" data-en="🪪 Workers">🪪 वर्कर रिक्वेस्ट</button>
+          <button class="active" data-admintab="workers" data-hi="🪪 वर्कर & ₹25 फीस" data-en="🪪 Workers & ₹25 Fee">🪪 वर्कर & ₹25 फीस</button>
           <button data-admintab="quotes" data-hi="💬 कीमत मंजूरी" data-en="💬 Price Quotes">💬 कीमत मंजूरी</button>
           <button data-admintab="bookings" data-hi="📋 सभी बुकिंग" data-en="📋 Bookings">📋 सभी बुकिंग</button>
           <button data-admintab="finance" data-hi="📊 कमाई और कमीशन" data-en="📊 Finance">📊 कमाई और कमीशन</button>
         </div>
 
-        <div id="adminSec-workers">
-          <div id="workerAdminList" class="muted">लोड हो रहा है...</div>
-        </div>
-
-        <div id="adminSec-quotes" class="hidden">
-          <div id="adminQuotesList" class="muted">लोड हो रहा है...</div>
-        </div>
-
+        <div id="adminSec-workers"><div id="workerAdminList" class="muted">लोड हो रहा है...</div></div>
+        <div id="adminSec-quotes" class="hidden"><div id="adminQuotesList" class="muted">लोड हो रहा है...</div></div>
         <div id="adminSec-bookings" class="hidden">
-          <div class="search-wrap">
-            <span>🔍</span>
-            <input id="adminBookingSearch" placeholder="नाम, फोन या सर्विस से खोजें...">
-          </div>
+          <div class="search-wrap"><span>🔍</span><input id="adminBookingSearch" placeholder="नाम, फोन या सर्विस से खोजें..."></div>
           <div id="adminList" class="muted">लोड हो रहा है...</div>
         </div>
-
-        <div id="adminSec-finance" class="hidden">
-          <div id="adminFinanceList" class="muted">लोड हो रहा है...</div>
-        </div>
+        <div id="adminSec-finance" class="hidden"><div id="adminFinanceList" class="muted">लोड हो रहा है...</div></div>
       </div>
     </section>
   </div>
 
-  <!-- SYSTEM STATUS FOOTER -->
   <div class="card" style="padding:13px 18px">
     <div class="row">
       <strong style="font-size:12.5px;color:var(--navy)" data-hi="सिस्टम कनेक्शन" data-en="System Connection">सिस्टम कनेक्शन</strong>
@@ -534,11 +566,11 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // =====================================================================
-// 1. APNI DETAILS YAHAN SET KAREIN (SIRF YEH 3 LINES CHECK KAREIN)
+// APNI DETAILS YAHAN SET KAREIN
 // =====================================================================
-const ADMIN_EMAIL = 'satya9721s@gmail.com';  // 👈 Apna asli Admin Email likhein
-const SUPPORT_WHATSAPP = '917839153557';           // 👈 91 ke saath apna WhatsApp number
-const BUSINESS_UPI_ID = 'karunashankar763-1@okhdfcbank';              // 👈 Apna UPI ID (Customer UPI pay ke liye)
+const ADMIN_EMAIL = 'apna_admin_email@gmail.com';  // 👈 Apna asli Admin Email likhein
+const SUPPORT_WHATSAPP = '919876543210';           // 👈 '91' ke saath apna WhatsApp number
+const BUSINESS_UPI_ID = 'worpro@upi';              // 👈 Apna asli UPI ID (₹25 fee & bills ke liye)
 
 const SUPABASE_URL = 'https://ejilquxcccxucnvktmgy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_x6lS9XO1tokibmVGHm1f-Q_Qp0PmTGC';
@@ -548,17 +580,51 @@ const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : nu
 
 let currentUser = null;
 let currentRole = 'customer';
+let selectedLoginMode = localStorage.getItem('worpro_login_mode') || 'customer';
 let language = 'hi';
 let lastAvailableCount = -1;
 let realtimeSubscribed = false;
 let deferredInstallPrompt = null;
 let cachedAdminBookings = [];
-let cachedAdminFinance = [];
 
 const $ = id => document.getElementById(id);
 const say = (hi, en) => language === 'hi' ? hi : en;
 
 $('waHelpBtn').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Team, mujhe help chahiye.')}`;
+$('upiDisplayText').textContent = BUSINESS_UPI_ID;
+$('upiPayFeeLink').href = `upi://pay?pa=${encodeURIComponent(BUSINESS_UPI_ID)}&pn=WORPRO&am=25&cu=INR&tn=${encodeURIComponent('WORPRO Worker Registration Fee')}`;
+$('waFeeProofLink').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Admin, maine ₹25 Worker Registration Fee pay kar di hai. Kripya mera account approve karein.')}`;
+
+$('copyUpiBtn').onclick = () => {
+  navigator.clipboard?.writeText(BUSINESS_UPI_ID);
+  showToast('UPI ID copy ho gaya: ' + BUSINESS_UPI_ID);
+};
+
+// Password Show / Hide
+$('togglePassBtn').onclick = () => {
+  const inp = $('password');
+  const isPass = inp.type === 'password';
+  inp.type = isPass ? 'text' : 'password';
+  $('togglePassBtn').textContent = isPass ? '🙈' : '👁️';
+};
+
+// Customer / Worker Role Picker on Auth Screen
+function updateLoginModeUI(){
+  $('rolePickCustomer').classList.toggle('active', selectedLoginMode === 'customer');
+  $('rolePickWorker').classList.toggle('active', selectedLoginMode === 'worker');
+  $('workerFeeHint').classList.toggle('hidden', selectedLoginMode !== 'worker');
+}
+$('rolePickCustomer').onclick = () => {
+  selectedLoginMode = 'customer';
+  localStorage.setItem('worpro_login_mode', 'customer');
+  updateLoginModeUI();
+};
+$('rolePickWorker').onclick = () => {
+  selectedLoginMode = 'worker';
+  localStorage.setItem('worpro_login_mode', 'worker');
+  updateLoginModeUI();
+};
+updateLoginModeUI();
 
 const SERVICE_CATALOG = [
   { value: 'Plumbing', emoji: '🔧', price: 199, hi: 'प्लंबिंग', en: 'Plumbing', descHi: 'नल, पाइप लीकेज, टैंक और बाथरूम फिटिंग', descEn: 'Tap leak, pipe fitting, tank & bathroom work' },
@@ -576,7 +642,6 @@ const SERVICE_CATALOG = [
 function escapeHtml(s){
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function showToast(text, type='success'){
   const t = $('toast');
   t.textContent = text;
@@ -584,14 +649,12 @@ function showToast(text, type='success'){
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
 }
-
 function message(text, error=false){
   $('message').textContent = text;
   $('message').classList.remove('hidden', 'error', 'success');
   $('message').classList.add(error ? 'error' : 'success');
   showToast(text, error ? 'error' : 'success');
 }
-
 function playChime(){
   try{
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -606,25 +669,19 @@ function playChime(){
     osc.start(); osc.stop(ctx.currentTime + 0.45);
   }catch(e){}
 }
-
 function statusPill(st){
   const s = String(st || '').toLowerCase();
   let cls = 'pill';
-  if(['approved','completed'].includes(s)) cls += ' green';
-  else if(['pending','new','accepted','in_progress'].includes(s)) cls += ' orange';
+  if(['approved','completed','submitted'].includes(s)) cls += ' green';
+  else if(['pending','new','accepted','in_progress','unpaid'].includes(s)) cls += ' orange';
   else if(['rejected','cancelled'].includes(s)) cls += ' red';
   return `<span class="${cls}">${escapeHtml(st)}</span>`;
 }
 
-// =====================================================================
-// PWA SERVICE WORKER & INSTALL PROMPT
-// =====================================================================
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+// PWA
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(() => {}); }
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
+  e.preventDefault(); deferredInstallPrompt = e;
   $('installAppBtn').classList.remove('hidden');
 });
 $('installAppBtn').onclick = async () => {
@@ -635,16 +692,13 @@ $('installAppBtn').onclick = async () => {
   $('installAppBtn').classList.add('hidden');
 };
 
-// =====================================================================
-// SERVICE CARDS & RATE PREVIEW
-// =====================================================================
+// Service Cards
 function renderServiceCards(){
   const selected = $('service').value;
   const q = ($('srvSearch').value || '').trim().toLowerCase();
   const filtered = SERVICE_CATALOG.filter(s =>
     s.value.toLowerCase().includes(q) || s.hi.toLowerCase().includes(q) || s.en.toLowerCase().includes(q)
   );
-
   $('serviceCards').innerHTML = filtered.map(s => `
     <div class="srv-card ${s.value === selected ? 'selected' : ''}" data-srv="${escapeHtml(s.value)}">
       <div class="s-icon-box">${s.emoji}</div>
@@ -652,15 +706,9 @@ function renderServiceCards(){
       <span class="sprice">₹${s.price} ${say('से शुरू', 'onwards')}</span>
     </div>
   `).join('');
-
   $('serviceCards').querySelectorAll('.srv-card').forEach(card => {
-    card.onclick = () => {
-      $('service').value = card.dataset.srv;
-      renderServiceCards();
-      $('custName').focus();
-    };
+    card.onclick = () => { $('service').value = card.dataset.srv; renderServiceCards(); $('custName').focus(); };
   });
-
   const activeSrv = SERVICE_CATALOG.find(s => s.value === selected) || SERVICE_CATALOG[0];
   $('ratePreview').innerHTML = `
     <div>
@@ -673,15 +721,10 @@ function renderServiceCards(){
     </div>
   `;
 }
-
 $('service').addEventListener('change', renderServiceCards);
 $('srvSearch').addEventListener('input', renderServiceCards);
 
-// Language Switch
-function tr(el){
-  const hi = el.dataset.hi, en = el.dataset.en;
-  if(hi && en) el.textContent = language === 'hi' ? hi : en;
-}
+function tr(el){ const hi = el.dataset.hi, en = el.dataset.en; if(hi && en) el.textContent = language === 'hi' ? hi : en; }
 $('lang').addEventListener('change', e => {
   language = e.target.value;
   document.documentElement.lang = language;
@@ -689,14 +732,12 @@ $('lang').addEventListener('change', e => {
   renderServiceCards();
   if(currentUser) loadRole();
 });
-
 $('date').value = new Date().toISOString().split('T')[0];
 
 // Tab Switching
 async function activateTab(tabName){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
   ['customer','orders','worker','admin'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tabName));
-
   if(tabName === 'orders') await loadOrders();
   if(tabName === 'worker') await loadWorkerDashboard();
   if(tabName === 'admin' && currentRole === 'admin') await loadAllAdminData();
@@ -705,17 +746,13 @@ document.querySelectorAll('#tabs button').forEach(btn => {
   btn.addEventListener('click', () => activateTab(btn.dataset.tab));
 });
 
-// Admin Sub-Tabs
 document.querySelectorAll('#adminSubTabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#adminSubTabs button').forEach(b => b.classList.toggle('active', b === btn));
-    ['workers','quotes','bookings','finance'].forEach(s => {
-      $('adminSec-' + s).classList.toggle('hidden', s !== btn.dataset.admintab);
-    });
+    ['workers','quotes','bookings','finance'].forEach(s => $('adminSec-' + s).classList.toggle('hidden', s !== btn.dataset.admintab));
   });
 });
 
-// Policy & Receipt Modals
 window.openPolicyModal = (type) => {
   const isTerms = type === 'terms';
   $('modalRoot').innerHTML = `
@@ -727,14 +764,12 @@ window.openPolicyModal = (type) => {
         </div>
         <div class="muted" style="line-height:1.7">
           ${isTerms ? `
-            <p>1. WORPRO पर सभी पार्टनर्स का वेरिफिकेशन एडमिन द्वारा किया जाता है।</p>
-            <p>2. काम पूरा होने के बाद फाइनल बिल की मंजूरी एडमिन करता है ताकि कोई अतिरिक्त या गलत चार्ज न लगे।</p>
+            <p>1. WORPRO पर सभी पार्टनर्स का वेरिफिकेशन ₹25 रजिस्ट्रेशन के बाद एडमिन द्वारा किया जाता है।</p>
+            <p>2. काम पूरा होने के बाद फाइनल बिल की मंजूरी एडमिन करता है।</p>
             <p>3. किए गए काम पर 30 दिन की सर्विस सपोर्ट गारंटी मिलती है।</p>
-            <p>4. किसी भी शिकायत के लिए WhatsApp सहायता बटन से तुरंत संपर्क करें।</p>
           ` : `
-            <p>1. आपका मोबाइल नंबर और पूरा पता पूरी तरह सुरक्षित रहता है।</p>
-            <p>2. यह जानकारी केवल आपके द्वारा बुक किए गए काम को पूरा करने के लिए संबंधित पार्टनर और एडमिन को दिखाई जाती है।</p>
-            <p>3. आपका डेटा किसी भी तीसरे पक्ष (Third Party) को बेचा नहीं जाता।</p>
+            <p>1. आपका मोबाइल नंबर और पता केवल आपके द्वारा बुक किए गए काम के लिए संबंधित पार्टनर और एडमिन को ही दिखाया जाता है।</p>
+            <p>2. आपका डेटा पूरी तरह सुरक्षित है।</p>
           `}
         </div>
       </div>
@@ -769,15 +804,13 @@ window.openReceiptModal = (id, service, worker, date, amount) => {
 };
 window.closeModal = () => { $('modalRoot').innerHTML = ''; };
 
-// Password Recovery
 function showPasswordRecovery(){
   $('auth').classList.add('hidden');
   $('app').classList.add('hidden');
   let panel = document.getElementById('recoveryPanel');
   if(!panel){
     panel = document.createElement('section');
-    panel.id = 'recoveryPanel';
-    panel.className = 'card';
+    panel.id = 'recoveryPanel'; panel.className = 'card';
     panel.style.cssText = 'max-width:460px;margin:28px auto;';
     panel.innerHTML = `
       <h2>नया पासवर्ड बनाएँ</h2>
@@ -807,7 +840,7 @@ function showPasswordRecovery(){
   panel.classList.remove('hidden');
 }
 
-// Session & Strict Admin Role Lock
+// Session & Role Routing
 async function refreshSession(){
   if(!configured){
     $('setupNotice').classList.remove('hidden');
@@ -827,6 +860,14 @@ async function refreshSession(){
     $('logoutBtn').classList.remove('hidden');
     await loadRole();
     setupRealtime();
+    // Auto open tab based on chosen mode!
+    if(currentRole === 'admin'){
+      await activateTab('admin');
+    }else if(selectedLoginMode === 'worker'){
+      await activateTab('worker');
+    }else{
+      await activateTab('customer');
+    }
   }else{
     $('logoutBtn').classList.add('hidden');
   }
@@ -843,10 +884,27 @@ async function loadRole(){
   const isAdmin = rawRole === 'admin' && (currentUser.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
   currentRole = isAdmin ? 'admin' : (rawRole === 'admin' ? 'customer' : rawRole);
 
-  $('roleText').textContent = say('भूमिका: ', 'Role: ') + currentRole.toUpperCase();
+  const displayLabel = isAdmin ? 'ADMIN (Master)' : (selectedLoginMode === 'worker' ? 'WORKER PARTNER' : 'CUSTOMER');
+  $('roleText').textContent = say('भूमिका: ', 'Role: ') + displayLabel;
+
+  // Clean role-focused tabs
   $('adminTabBtn').classList.toggle('hidden', !isAdmin);
   $('adminData').classList.toggle('hidden', !isAdmin);
   $('adminLock').classList.toggle('hidden', isAdmin);
+
+  if(isAdmin){
+    $('custTabBtn').classList.remove('hidden');
+    $('ordersTabBtn').classList.remove('hidden');
+    $('workerTabBtn').classList.remove('hidden');
+  }else if(selectedLoginMode === 'worker'){
+    $('custTabBtn').classList.add('hidden');
+    $('ordersTabBtn').classList.add('hidden');
+    $('workerTabBtn').classList.remove('hidden');
+  }else{
+    $('custTabBtn').classList.remove('hidden');
+    $('ordersTabBtn').classList.remove('hidden');
+    $('workerTabBtn').classList.add('hidden');
+  }
 }
 
 function setupRealtime(){
@@ -864,17 +922,41 @@ function setupRealtime(){
       if(!$('tab-worker').classList.contains('hidden')) await loadWorkerDashboard(true);
       if(!$('tab-admin').classList.contains('hidden') && currentRole === 'admin') await loadAllAdminData();
     })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'worker_applications' }, async () => {
+      if(!$('tab-worker').classList.contains('hidden')) await loadWorkerDashboard(false);
+      if(!$('tab-admin').classList.contains('hidden') && currentRole === 'admin') await loadAllAdminData();
+    })
     .subscribe();
 }
 
-// Auth Actions
+// SMOOTH AUTH (ZERO FRICTION)
+function friendlyAuthError(msg){
+  const m = (msg || '').toLowerCase();
+  if(m.includes('invalid login credentials')) return 'ईमेल या पासवर्ड गलत है। सही डालें या "पासवर्ड भूल गए?" दबाएँ।';
+  if(m.includes('user already registered')) return 'यह ईमेल पहले से बना हुआ है! कृपया "लॉगिन करें" बटन दबाएँ।';
+  if(m.includes('email not confirmed')) return 'ईमेल वेरिफाई नहीं है। कृपया Supabase में "Confirm email" को OFF करें।';
+  return msg;
+}
+
 $('signupBtn').onclick = async () => {
   if(!configured) return message('Supabase सेटअप पूरा नहीं है।', true);
   const email = $('email').value.trim(), password = $('password').value;
-  if(!email || password.length < 8) return message('ईमेल भरें और कम से कम 8 अक्षर का पासवर्ड रखें।', true);
-  const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.href } });
-  if(error) return message(error.message, true);
-  message('अकाउंट बनाने का अनुरोध भेजा गया। कृपया अपना ईमेल चेक करें।');
+  if(!email || password.length < 8) return message('सही ईमेल और कम से कम 8 अक्षर का पासवर्ड डालें।', true);
+
+  $('signupBtn').disabled = true;
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.href } });
+  $('signupBtn').disabled = false;
+
+  if(error) return message(friendlyAuthError(error.message), true);
+
+  if(data?.session){
+    // Create profile safely if missing
+    await supabase.from('profiles').upsert({ id: data.user.id, role: 'customer', display_name: email.split('@')[0] }, { onConflict: 'id', ignoreDuplicates: true });
+    await refreshSession();
+    message(selectedLoginMode === 'worker' ? 'अकाउंट बन गया! अब नीचे फॉर्म भरकर ₹25 फीस जमा करें।' : 'अकाउंट बन गया और लॉगिन सफल हुआ!');
+  }else{
+    message('अकाउंट बनाने का अनुरोध भेजा गया। (त्वरित लॉगिन के लिए Supabase में "Confirm email" को OFF करें।)');
+  }
 };
 
 $('resetPasswordBtn').onclick = async () => {
@@ -887,16 +969,21 @@ $('resetPasswordBtn').onclick = async () => {
 
 $('loginBtn').onclick = async () => {
   if(!configured) return message('Supabase सेटअप पूरा नहीं है।', true);
-  const { error } = await supabase.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-  if(error) return message(error.message, true);
+  const email = $('email').value.trim(), password = $('password').value;
+  if(!email || !password) return message('कृपया ईमेल और पासवर्ड दोनों भरें।', true);
+
+  $('loginBtn').disabled = true;
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  $('loginBtn').disabled = false;
+
+  if(error) return message(friendlyAuthError(error.message), true);
   await refreshSession();
-  message('लॉगिन सफल।');
+  message('लॉगिन सफल!');
 };
 
 $('logoutBtn').onclick = async () => {
   if(configured) await supabase.auth.signOut();
-  currentUser = null;
-  lastAvailableCount = -1;
+  currentUser = null; lastAvailableCount = -1;
   await refreshSession();
   message('लॉगआउट हो गया।');
 };
@@ -922,11 +1009,10 @@ $('bookBtn').onclick = async () => {
   $('bookBtn').disabled = false;
   if(error) return message('बुकिंग सेव नहीं हुई: ' + error.message, true);
   $('details').value = '';
-  message('बुकिंग सफलतापूर्वक भेज दी गई! "मेरी बुकिंग" में लाइव स्टेटस देखें।');
+  message('बुकिंग सफलतापूर्वक भेज दी गई!');
   await activateTab('orders');
 };
 
-// Customer Orders with 4-Step Progress Bar + UPI Bill + Cancel
 function renderProgressTracker(st){
   const s = String(st || '').toLowerCase();
   if(s === 'cancelled') return `<div class="notice error" style="margin:8px 0;padding:8px 12px">❌ यह बुकिंग रद्द (Cancelled) कर दी गई है।</div>`;
@@ -995,10 +1081,7 @@ async function loadOrders(){
       if(!confirm('क्या आप यह बुकिंग रद्द (Cancel) करना चाहते हैं?')) return;
       btn.disabled = true;
       const { error } = await supabase.from('bookings').update({ status: 'cancelled' }).eq('id', btn.dataset.cancelBk).eq('customer_id', currentUser.id).eq('status', 'new');
-      if(error){
-        btn.disabled = false;
-        return message('रद्द नहीं हो सका (डेटाबेस अनुमति जांचें): ' + error.message, true);
-      }
+      if(error){ btn.disabled = false; return message('रद्द नहीं हो सका: ' + error.message, true); }
       message('बुकिंग रद्द कर दी गई।');
       await loadOrders();
     };
@@ -1006,7 +1089,9 @@ async function loadOrders(){
 }
 $('refreshBtn').onclick = loadOrders;
 
-// Worker Registration & Dashboard
+// =====================================================================
+// WORKER PANEL: REGISTRATION -> ₹25 UPI FEE -> DASHBOARD
+// =====================================================================
 $('workerApply').onclick = async () => {
   if(!configured || !currentUser) return message('पहले लॉगिन करें।', true);
   const payload = {
@@ -1017,6 +1102,7 @@ $('workerApply').onclick = async () => {
     experience_years: Number($('experience').value || 0),
     area: $('workerArea').value.trim(),
     registration_fee_due: 25,
+    fee_status: 'unpaid',
     status: 'pending'
   };
   if(!payload.full_name || !payload.phone) return message('नाम और मोबाइल नंबर भरें।', true);
@@ -1024,7 +1110,22 @@ $('workerApply').onclick = async () => {
   const { error } = await supabase.from('worker_applications').insert(payload);
   $('workerApply').disabled = false;
   if(error) return message('रजिस्ट्रेशन सेव नहीं हुआ: ' + error.message, true);
-  message('वर्कर आवेदन भेज दिया गया! एडमिन मंजूरी के बाद डैशबोर्ड खुल जाएगा।');
+  message('जानकारी सेव हो गई! अब डैशबोर्ड खोलने के लिए ₹25 फीस पे करें।');
+  await loadWorkerDashboard();
+};
+
+$('submitFeeBtn').onclick = async () => {
+  const utr = $('feeUtrInput').value.trim();
+  if(utr.length < 6) return message('कृपया सही UTR / Transaction Number लिखें (कम से कम 6 अंक)।', true);
+  $('submitFeeBtn').disabled = true;
+  const { error } = await supabase
+    .from('worker_applications')
+    .update({ fee_status: 'submitted', payment_utr: utr })
+    .eq('user_id', currentUser.id)
+    .eq('status', 'pending');
+  $('submitFeeBtn').disabled = false;
+  if(error) return message('UTR सेव नहीं हुआ: ' + error.message, true);
+  message('✅ ₹25 पेमेंट जानकारी भेज दी गई! एडमिन वेरिफाई होते ही डैशबोर्ड खुल जाएगा।');
   await loadWorkerDashboard();
 };
 
@@ -1032,7 +1133,7 @@ async function loadWorkerDashboard(fromRealtime = false){
   if(!currentUser) return;
   const { data: app, error: appErr } = await supabase
     .from('worker_applications')
-    .select('full_name,service_name,area,status')
+    .select('full_name,service_name,area,status,fee_status,payment_utr')
     .eq('user_id', currentUser.id)
     .maybeSingle();
 
@@ -1042,31 +1143,48 @@ async function loadWorkerDashboard(fromRealtime = false){
     return;
   }
 
+  // Case 1: Naya Worker -> Registration Form
   if(!app){
     $('workerStatusBanner').classList.add('hidden');
     $('workerRegBox').classList.remove('hidden');
+    $('workerFeeBox').classList.add('hidden');
     $('workerDashboard').classList.add('hidden');
     return;
   }
 
+  // Case 2: Registered, Pending Approval
   if(app.status === 'pending'){
-    $('workerStatusBanner').className = 'notice';
-    $('workerStatusBanner').innerHTML = `⏳ <b>${escapeHtml(app.full_name)} (${escapeHtml(app.service_name)})</b> — आपका आवेदन एडमिन के पास मंजूरी (Approval) के लिए पेंडिंग है।`;
     $('workerRegBox').classList.add('hidden');
     $('workerDashboard').classList.add('hidden');
+
+    if(app.fee_status === 'submitted'){
+      $('workerFeeBox').classList.add('hidden');
+      $('workerStatusBanner').className = 'notice success';
+      $('workerStatusBanner').innerHTML = `
+        <b>✅ ₹25 पेमेंट विवरण प्राप्त हुआ (UTR: ${escapeHtml(app.payment_utr || '—')})</b><br>
+        ${escapeHtml(app.full_name)} (${escapeHtml(app.service_name)}) — एडमिन आपका पेमेंट चेक कर रहे हैं। कुछ ही देर में डैशबोर्ड अपने-आप खुल जाएगा!
+      `;
+    }else{
+      $('workerStatusBanner').classList.add('hidden');
+      $('workerFeeBox').classList.remove('hidden');
+    }
     return;
   }
 
+  // Case 3: Rejected
   if(app.status === 'rejected'){
     $('workerStatusBanner').className = 'notice error';
-    $('workerStatusBanner').textContent = '❌ आपका वर्कर आवेदन अस्वीकार कर दिया गया है।';
+    $('workerStatusBanner').textContent = '❌ आपका वर्कर आवेदन अस्वीकार कर दिया गया है। सहायता के लिए WhatsApp पर संपर्क करें।';
     $('workerRegBox').classList.add('hidden');
+    $('workerFeeBox').classList.add('hidden');
     $('workerDashboard').classList.add('hidden');
     return;
   }
 
+  // Case 4: Approved -> UNLOCK DASHBOARD!
   $('workerStatusBanner').classList.add('hidden');
   $('workerRegBox').classList.add('hidden');
+  $('workerFeeBox').classList.add('hidden');
   $('workerDashboard').classList.remove('hidden');
   $('workerProfileLine').textContent = `✅ ${app.full_name} • ${app.service_name} • ${app.area || ''}`;
 
@@ -1228,12 +1346,12 @@ async function loadCompletedWorkerJobs(){
 $('workerRefreshBtn').onclick = () => loadWorkerDashboard(false);
 
 // =====================================================================
-// ADMIN MASTER CONTROL + SEARCH + CSV EXPORT
+// ADMIN MASTER CONTROL
 // =====================================================================
 async function loadWorkerApplications(){
   const { data, error } = await supabase
     .from('worker_applications')
-    .select('id,user_id,full_name,phone,service_name,experience_years,area,status,created_at')
+    .select('id,user_id,full_name,phone,service_name,experience_years,area,status,fee_status,payment_utr,created_at')
     .order('created_at', { ascending: false })
     .limit(100);
 
@@ -1247,9 +1365,12 @@ async function loadWorkerApplications(){
           ${statusPill(w.status)}
         </div>
         <div class="muted" style="margin-top:4px">📞 ${escapeHtml(w.phone)} • अनुभव: ${escapeHtml(w.experience_years)} वर्ष • क्षेत्र: ${escapeHtml(w.area)}</div>
+        <div style="margin-top:6px;font-size:12.5px">
+          <b>₹25 फीस:</b> ${w.fee_status === 'submitted' ? `✅ UTR: <span style="font-family:monospace;font-weight:800">${escapeHtml(w.payment_utr || '—')}</span>` : '⏳ अभी जमा नहीं की'}
+        </div>
         ${w.status === 'pending' ? `
           <div class="actions">
-            <button class="success-btn" data-worker-action="approved" data-worker-id="${escapeHtml(w.id)}">✅ Approve</button>
+            <button class="success-btn" data-worker-action="approved" data-worker-id="${escapeHtml(w.id)}">✅ ₹25 Verify & Approve</button>
             <button class="warn" data-worker-action="rejected" data-worker-id="${escapeHtml(w.id)}">❌ Reject</button>
           </div>
         ` : ''}
@@ -1260,11 +1381,11 @@ async function loadWorkerApplications(){
   $('workerAdminList').querySelectorAll('[data-worker-action]').forEach(btn => {
     btn.onclick = async () => {
       const id = btn.dataset.workerId, newStatus = btn.dataset.workerAction;
-      if(!confirm(newStatus === 'approved' ? 'क्या इस वर्कर को मंजूरी देनी है?' : 'क्या आवेदन अस्वीकार करना है?')) return;
+      if(!confirm(newStatus === 'approved' ? 'क्या ₹25 फीस चेक करके इस वर्कर का डैशबोर्ड खोलना है?' : 'क्या आवेदन अस्वीकार करना है?')) return;
       btn.disabled = true;
       const { data: upd, error } = await supabase.from('worker_applications').update({ status: newStatus }).eq('id', id).eq('status', 'pending').select('id').maybeSingle();
       if(error || !upd){ btn.disabled = false; return message('अपडेट नहीं हुआ: ' + (error?.message || 'Permission error'), true); }
-      message(newStatus === 'approved' ? 'वर्कर Approved हो गया!' : 'वर्कर आवेदन Reject हो गया।');
+      message(newStatus === 'approved' ? 'वर्कर Approved हो गया! अब उसका डैशबोर्ड खुल गया है।' : 'वर्कर आवेदन Reject हो गया।');
       await loadAllAdminData();
     };
   });
@@ -1323,7 +1444,6 @@ async function loadAdminFinance(){
     .limit(100);
 
   if(error){ box.textContent = 'हिसाब नहीं मिला: ' + error.message; return { totalAmount: 0, totalWorpro: 0 }; }
-  cachedAdminFinance = data || [];
   if(!data || !data.length){ box.textContent = 'अभी कोई मंजूर कीमत उपलब्ध नहीं है।'; return { totalAmount: 0, totalWorpro: 0 }; }
 
   const workerIds = [...new Set(data.map(j => j.worker_id))];
@@ -1359,17 +1479,33 @@ function renderAdminBookingsList(){
     (o.customer_phone || '').toLowerCase().includes(q)
   );
   $('adminList').innerHTML = filtered.length
-    ? filtered.map(o => `
-      <div class="item">
-        <div class="row">
-          <b>${escapeHtml(o.service_name)} — ${escapeHtml(o.customer_name)}</b>
-          ${statusPill(o.status)}
-        </div>
-        <div class="muted" style="margin-top:4px">📞 ${escapeHtml(o.customer_phone)} • 📅 ${escapeHtml(o.service_date || '—')}</div>
-        <div style="margin-top:4px">${escapeHtml(o.work_details || '')}</div>
-      </div>
-    `).join('')
+    ? filtered.map(o => {
+        const bkId = o.id || o.booking_id;
+        const canCancel = bkId && !['completed','cancelled'].includes(String(o.status || '').toLowerCase());
+        return `
+          <div class="item">
+            <div class="row">
+              <b>${escapeHtml(o.service_name)} — ${escapeHtml(o.customer_name)}</b>
+              ${statusPill(o.status)}
+            </div>
+            <div class="muted" style="margin-top:4px">📞 ${escapeHtml(o.customer_phone)} • 📅 ${escapeHtml(o.service_date || '—')}</div>
+            <div style="margin-top:4px">${escapeHtml(o.work_details || '')}</div>
+            ${canCancel ? `<div class="actions"><button class="warn" style="padding:7px 12px;font-size:12px" data-admin-cancel="${escapeHtml(bkId)}">❌ Admin Cancel</button></div>` : ''}
+          </div>
+        `;
+      }).join('')
     : 'कोई बुकिंग नहीं मिली।';
+
+  $('adminList').querySelectorAll('[data-admin-cancel]').forEach(btn => {
+    btn.onclick = async () => {
+      if(!confirm('क्या एडमिन के रूप में यह बुकिंग रद्द करनी है?')) return;
+      btn.disabled = true;
+      const { error } = await supabase.from('bookings').update({ status: 'cancelled' }).eq('id', btn.dataset.adminCancel);
+      if(error){ btn.disabled = false; return message('Cancel नहीं हुआ: ' + error.message, true); }
+      message('एडमिन द्वारा बुकिंग रद्द कर दी गई।');
+      await loadAllAdminData();
+    };
+  });
 }
 $('adminBookingSearch').addEventListener('input', renderAdminBookingsList);
 
@@ -1413,20 +1549,17 @@ $('exportCsvBtn').onclick = () => {
 
 // Boot
 renderServiceCards();
-
 if(configured){
   supabase.auth.onAuthStateChange((event) => {
     if(event === 'PASSWORD_RECOVERY'){ showPasswordRecovery(); return; }
     setTimeout(() => refreshSession(), 0);
   });
 }
-
 await refreshSession();
-
 if(window.location.hash.includes('type=recovery') || window.location.search.includes('type=recovery')){
   $('setupNotice').classList.add('hidden');
   showPasswordRecovery();
 }
 </script>
 </body>
-  </html>
+          </html>

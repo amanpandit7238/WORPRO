@@ -1307,7 +1307,7 @@ async function loadCompletedWorkerJobs(){
   $('workerKpis').innerHTML = `
     <div class="kpi"><div class="k-label">New Requests</div><div class="k-val">${lastAvailableCount < 0 ? 0 : lastAvailableCount}</div></div>
     <div class="kpi"><div class="k-label">Completed Jobs</div><div class="k-val">${data?.length || 0}</div></div>
-    <div class="kpi green"><div class="k-label">Total Kamai (70%)</div><div class="k-val">₹${totalEarned.toFixed(0)}</div></div>
+    <div class="kpi green"><div class="k-label">Total Kamai (90%)</div><div class="k-val">₹${totalEarned.toFixed(0)}</div></div>
   `;
 
   if(!data || !data.length){ box.textContent = 'अभी कोई रिकॉर्ड नहीं है।'; return; }
@@ -1319,7 +1319,7 @@ async function loadCompletedWorkerJobs(){
         ${statusPill(job.quote_status || 'कीमत बाकी')}
       </div>
       <div class="muted" style="margin-top:6px">बताई कीमत: ₹${escapeHtml(job.worker_quoted_amount ?? '—')} • मंजूर कीमत: ₹${escapeHtml(job.admin_approved_amount ?? '—')}</div>
-      ${job.worker_share_amount ? `<div style="margin-top:4px;font-weight:800;color:var(--green)">आपका हिस्सा (70%): ₹${Number(job.worker_share_amount).toFixed(2)}</div>` : ''}
+      ${job.worker_share_amount ? `<div style="margin-top:4px;font-weight:800;color:var(--green)">आपका हिस्सा (90%): ₹${Number(job.worker_share_amount).toFixed(2)}</div>` : ''}
       ${['not_submitted','rejected'].includes(job.quote_status) ? `
         <label>काम की कीमत लिखें (₹)</label>
         <div class="row" style="align-items:stretch">
@@ -1459,12 +1459,12 @@ async function loadAdminFinance(){
     <div class="item" style="background:#f0fdf4;border-color:#bbf7d0">
       <b>कुल मंजूर काम: ₹${totalAmount.toFixed(2)}</b>
       <div>वर्कर का कुल हिस्सा (70%): <b>₹${totalWorker.toFixed(2)}</b></div>
-      <div style="color:var(--green)">WORPRO का कुल कमीशन (30%): <b>₹${totalWorpro.toFixed(2)}</b></div>
+      <div style="color:var(--green)">WORPRO का कुल कमीशन (10%): <b>₹${totalWorpro.toFixed(2)}</b></div>
     </div>
     ${data.map(j => `
       <div class="item">
         <b>वर्कर: ${escapeHtml(workerNames[j.worker_id] || 'नाम उपलब्ध नहीं')}</b>
-        <div class="muted">मंजूर: ₹${Number(j.admin_approved_amount||0).toFixed(2)} • वर्कर (70%): ₹${Number(j.worker_share_amount||0).toFixed(2)} • WORPRO (30%): ₹${Number(j.worpro_commission_amount||0).toFixed(2)}</div>
+        <div class="muted">मंजूर: ₹${Number(j.admin_approved_amount||0).toFixed(2)} • वर्कर (90%): ₹${Number(j.worker_share_amount||0).toFixed(2)} • WORPRO (10%): ₹${Number(j.worpro_commission_amount||0).toFixed(2)}</div>
       </div>
     `).join('')}
   `;

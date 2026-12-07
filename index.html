@@ -438,7 +438,9 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
       <label data-hi="पूरा पता और इलाका" data-en="Full address & area">पूरा पता और इलाका</label>
       <textarea id="address" maxlength="500" placeholder="मकान नंबर, गली, इलाका और शहर"></textarea>
-
+<label data-hi="पिन कोड (कृपया अपने क्षेत्र का 6 अंकों का पिन कोड डालें, जैसे: 224122)" data-en="Area PIN Code (Enter 6-digit PIN code, e.g. 224122)">पिन कोड (कृपया अपने क्षेत्र का 6 अंकों का पिन कोड डालें, जैसे: 224122)</label>
+<input id="custPin" type="tel" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="जैसे: 224122">
+      
       <label data-hi="काम का विवरण" data-en="Work details">काम का विवरण</label>
       <textarea id="details" maxlength="1000" placeholder="जैसे: पंखा नहीं चल रहा / नल से पानी टपक रहा है"></textarea>
 
@@ -487,6 +489,8 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         </div>
         <label data-hi="काम करने का इलाका" data-en="Service Area">काम करने का इलाका</label>
         <input id="workerArea" maxlength="150" placeholder="जैसे: सेक्टर 18, नोएडा">
+     <label data-hi="पिन कोड (कृपया अपने क्षेत्र का 6 अंकों का पिन कोड डालें, जैसे: 224122)" data-en="Area PIN Code (Enter 6-digit PIN code, e.g. 224122)">पिन कोड (कृपया अपने क्षेत्र का 6 अंकों का पिन कोड डालें, जैसे: 224122)</label>
+<input id="workerPin" type="tel" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="जैसे: 224122">
         <div class="actions">
           <button id="workerApply" data-hi="आगे बढ़ें (₹25 फीस पे करें) →" data-en="Proceed to ₹25 Fee →">आगे बढ़ें (₹25 फीस पे करें) →</button>
         </div>

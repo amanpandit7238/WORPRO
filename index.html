@@ -9,6 +9,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./worpro-logo.webp">
 <title>WORPRO — Professional Home Services</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 :root{
   --navy:#071f4d;--blue:#075bd8;--blue2:#1d80ff;--orange:#ff7100;
@@ -113,7 +114,6 @@ textarea{min-height:82px;resize:vertical}
   background:#e2e8f0;color:#334155;box-shadow:none;padding:6px 10px;font-size:12px;border-radius:8px;
 }
 
-/* ROLE PICKER ON AUTH */
 .role-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .role-opt{
   border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;
@@ -127,14 +127,21 @@ textarea{min-height:82px;resize:vertical}
 .role-opt .r-title{font-size:14px;font-weight:850;display:block}
 .role-opt .r-sub{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-top:2px}
 
-/* ₹25 FEE GATE CARD */
+/* QR & ₹25 FEE GATE */
 .fee-box{
   border:2px solid #fdba74;background:linear-gradient(145deg,#fffaf5,#fff3e6);
   border-radius:20px;padding:20px;margin:10px 0;
 }
+.qr-card{
+  background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;padding:16px;
+  text-align:center;max-width:300px;margin:12px auto;box-shadow:0 8px 24px rgba(15,23,42,.06);
+}
+.qr-card img{
+  width:210px;height:210px;display:block;margin:0 auto 10px;border-radius:12px;border:1px solid #f1f5f9;
+}
 .upi-pill{
   display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px dashed #fb923c;
-  padding:8px 14px;border-radius:12px;font-weight:800;font-size:13.5px;color:var(--navy);
+  padding:8px 14px;border-radius:12px;font-weight:800;font-size:13px;color:var(--navy);word-break:break-all;
 }
 
 button,.btn-link{
@@ -148,6 +155,7 @@ button:active{transform:translateY(0)}
 button.secondary,.btn-link.secondary{background:#eef4fd;color:var(--navy);box-shadow:none;border:1px solid #d5e2f6}
 button.success-btn,.btn-link.success-btn{background:linear-gradient(110deg,#067647,#10b981);box-shadow:0 6px 14px rgba(16,185,129,.22)}
 button.orange-btn,.btn-link.orange-btn{background:linear-gradient(110deg,#e65c00,#ff851b);box-shadow:0 6px 14px rgba(255,113,0,.25)}
+button.purple-btn,.btn-link.purple-btn{background:linear-gradient(110deg,#6d28d9,#8b5cf6);box-shadow:0 6px 14px rgba(109,40,217,.22)}
 button.warn{background:#fff0ed;color:var(--red);box-shadow:none;border:1px solid #f7c5c0}
 button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
@@ -297,7 +305,30 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 
   <div id="message" class="notice hidden" role="status"></div>
 
-  <!-- AUTH SECTION WITH CUSTOMER / WORKER PICKER -->
+  <!-- PUBLIC ASK-A-FRIEND PAYMENT SCREEN (?pay=25) -->
+  <section id="friendPayBox" class="card hidden" style="max-width:480px;margin:20px auto;text-align:center">
+    <h2>🤝 दोस्त के लिए WORPRO पेमेंट</h2>
+    <p id="friendPaySubtitle" class="muted"></p>
+    <div class="qr-card">
+      <img id="friendQrImg" alt="WORPRO Payment QR">
+      <div style="font-size:20px;font-weight:950;color:var(--green)" id="friendPayAmountText"></div>
+      <div class="upi-pill" style="margin-top:8px" id="friendUpiText"></div>
+    </div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" id="friendCopyUpiBtn" class="secondary">📋 Copy UPI ID</button>
+      <button type="button" id="friendDownloadQrBtn" class="orange-btn">📥 QR Save Karein</button>
+    </div>
+    <div class="notice success" style="text-align:left;margin-top:14px">
+      <b>कैसे पे करें:</b><br>
+      1. GPay / PhonePe / Paytm खोलकर यह <b>QR Code स्कैन करें</b> (या QR Save करके Gallery से अपलोड करें)।<br>
+      2. पेमेंट होने के बाद <b>12-अंक का UTR नंबर</b> अपने दोस्त को भेज दें।
+    </div>
+    <div class="actions" style="justify-content:center">
+      <a href="./" class="btn-link secondary">🏠 WORPRO App खोलें</a>
+    </div>
+  </section>
+
+  <!-- AUTH SECTION -->
   <section id="auth" class="card">
     <h2 data-hi="आप किस रूप में लॉगिन करना चाहते हैं?" data-en="How do you want to sign in?">आप किस रूप में लॉगिन करना चाहते हैं?</h2>
 
@@ -310,12 +341,12 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <button type="button" id="rolePickWorker" class="role-opt">
         <span class="r-icon">🛠️</span>
         <span class="r-title" data-hi="वर्कर पार्टनर (Worker)" data-en="Worker Partner">वर्कर पार्टनर (Worker)</span>
-        <span class="r-sub" data-hi="कामाई करें (₹25 रजिस्ट्रेशन)" data-en="Earn money (₹25 fee)">कामाई करें (₹25 रजिस्ट्रेशन)</span>
+        <span class="r-sub" data-hi="कमाई करें (₹25 रजिस्ट्रेशन)" data-en="Earn money (₹25 fee)">कमाई करें (₹25 रजिस्ट्रेशन)</span>
       </button>
     </div>
 
     <div id="workerFeeHint" class="notice hidden" style="margin-top:0">
-      💡 <b>वर्कर पार्टनर ध्यान दें:</b> पहले अपना ईमेल/पासवर्ड डालकर लॉगिन या नया अकाउंट बनाएँ। उसके बाद ₹25 रजिस्ट्रेशन फीस जमा करते ही आपका वर्कर डैशबोर्ड खुल जाएगा।
+      💡 <b>वर्कर पार्टनर ध्यान दें:</b> पहले अपना ईमेल/पासवर्ड डालकर लॉगिन या नया अकाउंट बनाएँ। उसके बाद ₹25 रजिस्ट्रेशन फीस QR/UPI से जमा करते ही आपका डैशबोर्ड खुल जाएगा।
     </div>
 
     <div class="grid">
@@ -425,14 +456,14 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
       <div id="ordersList" class="muted">बुकिंग लोड हो रही हैं...</div>
     </section>
 
-    <!-- TAB 3: WORKER PANEL (REG -> ₹25 FEE PAYMENT -> DASHBOARD) -->
+    <!-- TAB 3: WORKER PANEL (REG -> ₹25 QR/FRIEND FEE -> DASHBOARD) -->
     <section id="tab-worker" class="card hidden">
       <div id="workerStatusBanner" class="hidden"></div>
 
       <!-- STEP A: WORKER REGISTRATION -->
       <div id="workerRegBox">
         <h2 data-hi="वर्कर पार्टनर रजिस्ट्रेशन (Step 1/2)" data-en="Worker Registration (Step 1/2)">वर्कर पार्टनर रजिस्ट्रेशन (Step 1/2)</h2>
-        <div class="notice" data-hi="अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस पे करने के बाद आपका डैशबोर्ड खुल जाएगा।" data-en="Fill your details. In next step, pay ₹25 registration fee to unlock your dashboard.">अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस पे करने के बाद आपका डैशबोर्ड खुल जाएगा।</div>
+        <div class="notice" data-hi="अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस QR या दोस्त के UPI से पे करने के बाद आपका डैशबोर्ड खुल जाएगा।" data-en="Fill your details. In next step, pay ₹25 registration fee via QR or Ask-a-Friend to unlock dashboard.">अपनी जानकारी भरें। अगले स्टेप में ₹25 रजिस्ट्रेशन फीस QR या दोस्त के UPI से पे करने के बाद आपका डैशबोर्ड खुल जाएगा।</div>
         <div class="grid">
           <div><label data-hi="पूरा नाम" data-en="Full name">पूरा नाम</label><input id="workerName" maxlength="100"></div>
           <div><label data-hi="मोबाइल नंबर" data-en="Phone number">मोबाइल नंबर</label><input id="workerPhone" inputmode="tel" maxlength="15"></div>
@@ -461,22 +492,32 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         </div>
       </div>
 
-      <!-- STEP B: ₹25 REGISTRATION FEE GATE -->
+      <!-- STEP B: ₹25 REGISTRATION FEE GATE (QR + ASK A FRIEND) -->
       <div id="workerFeeBox" class="fee-box hidden">
         <h2 style="margin-bottom:6px">💳 ₹25 वर्कर रजिस्ट्रेशन फीस (Step 2/2)</h2>
-        <p class="muted" style="margin-top:0">WORPRO पार्टनर डैशबोर्ड चालू करने के लिए एक बार <b>₹25</b> फीस जमा करें। पेमेंट वेरिफाई होते ही डैशबोर्ड अपने-आप खुल जाएगा!</p>
+        <p class="muted" style="margin-top:0">WORPRO पार्टनर डैशबोर्ड चालू करने के लिए एक बार <b>₹25</b> जमा करें।</p>
 
-        <div class="row" style="margin:12px 0">
-          <div class="upi-pill">UPI ID: <span id="upiDisplayText"></span></div>
-          <button type="button" id="copyUpiBtn" class="secondary" style="padding:8px 13px;font-size:12px">📋 Copy UPI ID</button>
+        <div class="qr-card">
+          <img id="feeQrImg" alt="₹25 WORPRO UPI QR">
+          <div style="font-size:18px;font-weight:950;color:var(--green)">₹25.00 • WORPRO Fee</div>
+          <div class="upi-pill" style="margin-top:8px" id="upiDisplayText"></div>
         </div>
 
-        <div class="actions" style="margin-bottom:14px">
-          <a id="upiPayFeeLink" class="btn-link orange-btn" href="#">📲 Pay ₹25 via UPI App (GPay / PhonePe)</a>
-          <a id="waFeeProofLink" class="btn-link success-btn" target="_blank" rel="noopener" href="#">💬 पेमेंट स्क्रीनशॉट WhatsApp भेजें</a>
+        <div class="notice" style="background:#fff;border-color:#cbd5e1;margin:10px 0">
+          <b>पेमेंट करने के 3 आसान तरीके (कोई लिमिट एरर नहीं आएगा):</b><br>
+          1️⃣ <b>खुद के फोन से:</b> <i>"QR Download करें"</i> दबाएँ → GPay/PhonePe में <b>Scan QR → Upload from Gallery</b> से पे करें (या UPI ID कॉपी करके पे करें)।<br>
+          2️⃣ <b>पास बैठे दोस्त से:</b> अपने फोन का यह QR दोस्त के GPay/PhonePe से सीधे स्कैन करवाएँ।<br>
+          3️⃣ <b>दूर बैठे दोस्त से:</b> नीचे <b>"🤝 दोस्त से पे कराएँ"</b> दबाकर WhatsApp पर QR भेजें!
         </div>
 
-        <label>पेमेंट करने के बाद 12-अंक का UTR / Transaction ID लिखें:</label>
+        <div class="actions" style="justify-content:center;margin-bottom:14px">
+          <button type="button" id="downloadFeeQrBtn" class="orange-btn">📥 QR Download (Gallery Scan)</button>
+          <button type="button" id="askFriendFeeBtn" class="purple-btn">🤝 दोस्त से पे कराएँ (Ask a Friend)</button>
+          <button type="button" id="copyUpiBtn" class="secondary">📋 Copy UPI ID</button>
+          <a id="waFeeProofLink" class="btn-link success-btn" target="_blank" rel="noopener" href="#">💬 WhatsApp पर स्क्रीनशॉट भेजें</a>
+        </div>
+
+        <label>पेमेंट होने के बाद 12-अंक का UTR / Transaction ID लिखें:</label>
         <div class="row" style="align-items:stretch">
           <input id="feeUtrInput" style="flex:1;background:#fff" maxlength="40" placeholder="जैसे: 432198765432">
           <button type="button" id="submitFeeBtn" class="success-btn">✅ मैंने ₹25 पे कर दिए</button>
@@ -505,7 +546,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
         <div id="activeWorkerJob" class="muted">अभी कोई चालू काम नहीं है।</div>
 
         <hr>
-        <h3 data-hi="💰 पूरा किया गया काम और कमाई" data-en="💰 Completed Jobs & Earnings">💰 पूरा किया गया काम और कमाई</h3>
+        <h3 data-hi="💰 पूरा किया गया काम और कमाई (90%)" data-en="💰 Completed Jobs & Earnings (90%)">💰 पूरा किया गया काम और कमाई (90%)</h3>
         <div id="completedWorkerJobs" class="muted">अभी कोई रिकॉर्ड नहीं है।</div>
       </div>
     </section>
@@ -566,11 +607,11 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // =====================================================================
-// APNI DETAILS YAHAN SET KAREIN
+// APNI DETAILS YAHAN CHECK KAREIN
 // =====================================================================
-const ADMIN_EMAIL = 'satya9721s@gmail.com';  // 👈 Apna asli Admin Email likhein
-const SUPPORT_WHATSAPP = '917839153557';           // 👈 '91' ke saath apna WhatsApp number
-const BUSINESS_UPI_ID = 'karunashankar763-1@okhdfcbank';              // 👈 Apna asli UPI ID (₹25 fee & bills ke liye)
+const ADMIN_EMAIL = 'satya9721s@gmail.com';
+const SUPPORT_WHATSAPP = '917839153557'; // 👈 Yahan '91' ke baad apna 10-digit WhatsApp number daalein
+const BUSINESS_UPI_ID = 'karunashankar763-1@okhdfcbank';
 
 const SUPABASE_URL = 'https://ejilquxcccxucnvktmgy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_x6lS9XO1tokibmVGHm1f-Q_Qp0PmTGC';
@@ -586,21 +627,115 @@ let lastAvailableCount = -1;
 let realtimeSubscribed = false;
 let deferredInstallPrompt = null;
 let cachedAdminBookings = [];
+let currentWorkerName = 'WORPRO Partner';
 
 const $ = id => document.getElementById(id);
 const say = (hi, en) => language === 'hi' ? hi : en;
 
-$('waHelpBtn').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Team, mujhe help chahiye.')}`;
-$('upiDisplayText').textContent = BUSINESS_UPI_ID;
-$('upiPayFeeLink').href = `upi://pay?pa=${encodeURIComponent(BUSINESS_UPI_ID)}&pn=WORPRO&am=25&cu=INR&tn=${encodeURIComponent('WORPRO Worker Registration Fee')}`;
-$('waFeeProofLink').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Admin, maine ₹25 Worker Registration Fee pay kar di hai. Kripya mera account approve karein.')}`;
+// =====================================================================
+// QR CODE GENERATOR + DOWNLOAD + ASK-A-FRIEND SHARE
+// =====================================================================
+function buildUpiUri(amount, note){
+  return `upi://pay?pa=${encodeURIComponent(BUSINESS_UPI_ID)}&pn=WORPRO&am=${Number(amount).toFixed(2)}&cu=INR&tn=${encodeURIComponent(note || 'WORPRO Payment')}`;
+}
 
+function makeQrDataUrl(upiText){
+  try{
+    if(window.qrcode){
+      const qr = window.qrcode(0, 'M');
+      qr.addData(upiText);
+      qr.make();
+      const count = qr.getModuleCount();
+      const scale = 8, pad = 20;
+      const size = count * scale + pad * 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#071f4d';
+      for(let r = 0; r < count; r++){
+        for(let c = 0; c < count; c++){
+          if(qr.isDark(r, c)) ctx.fillRect(pad + c * scale, pad + r * scale, scale, scale);
+        }
+      }
+      return canvas.toDataURL('image/png');
+    }
+  }catch(e){}
+  return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiText)}`;
+}
+
+function downloadQrPng(dataUrl, filename){
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('QR Save ho gaya! GPay/PhonePe me Gallery se scan karein.');
+}
+
+async function askFriendToPay(amount, note, forName){
+  const baseUrl = window.location.origin + window.location.pathname;
+  const friendLink = `${baseUrl}?pay=${encodeURIComponent(amount)}&for=${encodeURIComponent(forName || 'WORPRO User')}&note=${encodeURIComponent(note)}`;
+  const msgText = `Namaste! Mere WORPRO payment (₹${amount}) ke liye is link par QR Code scan karke pay kar dein:\n${friendLink}\n\nYa seedha UPI ID par bhejein: ${BUSINESS_UPI_ID}`;
+
+  const qrUrl = makeQrDataUrl(buildUpiUri(amount, note));
+  if(navigator.share && qrUrl.startsWith('data:image/png')){
+    try{
+      const blob = await (await fetch(qrUrl)).blob();
+      const file = new File([blob], `worpro-pay-${amount}.png`, { type: 'image/png' });
+      if(navigator.canShare && navigator.canShare({ files: [file] })){
+        await navigator.share({ title: `WORPRO ₹${amount} Payment`, text: msgText, files: [file] });
+        return;
+      }
+    }catch(e){}
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(msgText)}`, '_blank');
+}
+
+// Check if opened via ?pay=25 Ask-a-Friend link
+function initFriendPayMode(){
+  const params = new URLSearchParams(window.location.search);
+  const payAmt = Number(params.get('pay'));
+  if(!payAmt || payAmt <= 0) return false;
+
+  const forName = params.get('for') || 'WORPRO Partner';
+  const note = params.get('note') || 'WORPRO Payment';
+  const upiText = buildUpiUri(payAmt, note);
+  const qrDataUrl = makeQrDataUrl(upiText);
+
+  $('auth').classList.add('hidden');
+  $('app').classList.add('hidden');
+  $('friendPayBox').classList.remove('hidden');
+  $('friendPaySubtitle').innerHTML = `<b>${escapeHtml(forName)}</b> ne aapse <b>₹${escapeHtml(payAmt)}</b> WORPRO payment karne ki madad maangi hai.`;
+  $('friendQrImg').src = qrDataUrl;
+  $('friendPayAmountText').textContent = `₹${payAmt.toFixed(2)}`;
+  $('friendUpiText').textContent = BUSINESS_UPI_ID;
+
+  $('friendCopyUpiBtn').onclick = () => {
+    navigator.clipboard?.writeText(BUSINESS_UPI_ID);
+    showToast('UPI ID copy ho gaya: ' + BUSINESS_UPI_ID);
+  };
+  $('friendDownloadQrBtn').onclick = () => downloadQrPng(qrDataUrl, `worpro-pay-${payAmt}.png`);
+  return true;
+}
+
+$('waHelpBtn').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Team, mujhe help chahiye.')}`;
+
+// Worker Fee QR Setup
+const feeUpiUri = buildUpiUri(25, 'WORPRO Worker Registration Fee');
+const feeQrDataUrl = makeQrDataUrl(feeUpiUri);
+$('feeQrImg').src = feeQrDataUrl;
+$('upiDisplayText').textContent = BUSINESS_UPI_ID;
+$('downloadFeeQrBtn').onclick = () => downloadQrPng(feeQrDataUrl, 'worpro-worker-25-qr.png');
+$('askFriendFeeBtn').onclick = () => askFriendToPay(25, 'WORPRO Worker Registration Fee', currentWorkerName);
 $('copyUpiBtn').onclick = () => {
   navigator.clipboard?.writeText(BUSINESS_UPI_ID);
   showToast('UPI ID copy ho gaya: ' + BUSINESS_UPI_ID);
 };
+$('waFeeProofLink').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Admin, maine ₹25 Worker Registration Fee pay kar di hai. Kripya mera account approve karein.')}`;
 
-// Password Show / Hide
 $('togglePassBtn').onclick = () => {
   const inp = $('password');
   const isPass = inp.type === 'password';
@@ -608,7 +743,6 @@ $('togglePassBtn').onclick = () => {
   $('togglePassBtn').textContent = isPass ? '🙈' : '👁️';
 };
 
-// Customer / Worker Role Picker on Auth Screen
 function updateLoginModeUI(){
   $('rolePickCustomer').classList.toggle('active', selectedLoginMode === 'customer');
   $('rolePickWorker').classList.toggle('active', selectedLoginMode === 'worker');
@@ -678,7 +812,6 @@ function statusPill(st){
   return `<span class="${cls}">${escapeHtml(st)}</span>`;
 }
 
-// PWA
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(() => {}); }
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault(); deferredInstallPrompt = e;
@@ -692,7 +825,6 @@ $('installAppBtn').onclick = async () => {
   $('installAppBtn').classList.add('hidden');
 };
 
-// Service Cards
 function renderServiceCards(){
   const selected = $('service').value;
   const q = ($('srvSearch').value || '').trim().toLowerCase();
@@ -734,7 +866,6 @@ $('lang').addEventListener('change', e => {
 });
 $('date').value = new Date().toISOString().split('T')[0];
 
-// Tab Switching
 async function activateTab(tabName){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
   ['customer','orders','worker','admin'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tabName));
@@ -778,7 +909,8 @@ window.openPolicyModal = (type) => {
 };
 
 window.openReceiptModal = (id, service, worker, date, amount) => {
-  const upiUrl = `upi://pay?pa=${encodeURIComponent(BUSINESS_UPI_ID)}&pn=WORPRO&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent('WORPRO Booking ' + id)}`;
+  const billNote = `WORPRO Booking ${String(id).slice(0,8)}`;
+  const qrData = makeQrDataUrl(buildUpiUri(amount, billNote));
   $('modalRoot').innerHTML = `
     <div class="modal-bg" onclick="if(event.target===this) closeModal()">
       <div class="modal-box">
@@ -794,13 +926,25 @@ window.openReceiptModal = (id, service, worker, date, amount) => {
           <hr style="margin:10px 0">
           <div style="font-size:18px;font-weight:900;color:var(--green)">Total Payable: ₹${escapeHtml(amount)}</div>
         </div>
-        <div class="actions">
-          <a href="${upiUrl}" class="btn-link success-btn" style="flex:1">💳 Pay ₹${escapeHtml(amount)} via UPI</a>
-          <button class="secondary" onclick="window.print()">🖨️ Print</button>
+        <div class="qr-card">
+          <img src="${qrData}" alt="Bill QR">
+          <div class="upi-pill">${escapeHtml(BUSINESS_UPI_ID)}</div>
+        </div>
+        <div class="actions" style="justify-content:center">
+          <button type="button" class="orange-btn" id="billDlQr">📥 QR Save (Gallery Scan)</button>
+          <button type="button" class="purple-btn" id="billAskFriend">🤝 Ask a Friend</button>
+          <button type="button" class="secondary" id="billCopyUpi">📋 Copy UPI</button>
+          <button type="button" class="secondary" onclick="window.print()">🖨️ Print</button>
         </div>
       </div>
     </div>
   `;
+  $('billDlQr').onclick = () => downloadQrPng(qrData, `worpro-bill-${String(id).slice(0,8)}.png`);
+  $('billAskFriend').onclick = () => askFriendToPay(amount, billNote, currentUser?.email || 'WORPRO Customer');
+  $('billCopyUpi').onclick = () => {
+    navigator.clipboard?.writeText(BUSINESS_UPI_ID);
+    showToast('UPI ID copy ho gaya: ' + BUSINESS_UPI_ID);
+  };
 };
 window.closeModal = () => { $('modalRoot').innerHTML = ''; };
 
@@ -840,7 +984,6 @@ function showPasswordRecovery(){
   panel.classList.remove('hidden');
 }
 
-// Session & Role Routing
 async function refreshSession(){
   if(!configured){
     $('setupNotice').classList.remove('hidden');
@@ -860,14 +1003,9 @@ async function refreshSession(){
     $('logoutBtn').classList.remove('hidden');
     await loadRole();
     setupRealtime();
-    // Auto open tab based on chosen mode!
-    if(currentRole === 'admin'){
-      await activateTab('admin');
-    }else if(selectedLoginMode === 'worker'){
-      await activateTab('worker');
-    }else{
-      await activateTab('customer');
-    }
+    if(currentRole === 'admin') await activateTab('admin');
+    else if(selectedLoginMode === 'worker') await activateTab('worker');
+    else await activateTab('customer');
   }else{
     $('logoutBtn').classList.add('hidden');
   }
@@ -887,7 +1025,6 @@ async function loadRole(){
   const displayLabel = isAdmin ? 'ADMIN (Master)' : (selectedLoginMode === 'worker' ? 'WORKER PARTNER' : 'CUSTOMER');
   $('roleText').textContent = say('भूमिका: ', 'Role: ') + displayLabel;
 
-  // Clean role-focused tabs
   $('adminTabBtn').classList.toggle('hidden', !isAdmin);
   $('adminData').classList.toggle('hidden', !isAdmin);
   $('adminLock').classList.toggle('hidden', isAdmin);
@@ -910,7 +1047,6 @@ async function loadRole(){
 function setupRealtime(){
   if(!configured || realtimeSubscribed) return;
   realtimeSubscribed = true;
-
   supabase.channel('worpro-realtime-sync')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, async () => {
       if(!$('tab-orders').classList.contains('hidden')) await loadOrders();
@@ -929,7 +1065,6 @@ function setupRealtime(){
     .subscribe();
 }
 
-// SMOOTH AUTH (ZERO FRICTION)
 function friendlyAuthError(msg){
   const m = (msg || '').toLowerCase();
   if(m.includes('invalid login credentials')) return 'ईमेल या पासवर्ड गलत है। सही डालें या "पासवर्ड भूल गए?" दबाएँ।';
@@ -950,12 +1085,11 @@ $('signupBtn').onclick = async () => {
   if(error) return message(friendlyAuthError(error.message), true);
 
   if(data?.session){
-    // Create profile safely if missing
     await supabase.from('profiles').upsert({ id: data.user.id, role: 'customer', display_name: email.split('@')[0] }, { onConflict: 'id', ignoreDuplicates: true });
     await refreshSession();
-    message(selectedLoginMode === 'worker' ? 'अकाउंट बन गया! अब नीचे फॉर्म भरकर ₹25 फीस जमा करें।' : 'अकाउंट बन गया और लॉगिन सफल हुआ!');
+    message(selectedLoginMode === 'worker' ? 'अकाउंट बन गया! अब फॉर्म भरकर ₹25 फीस जमा करें।' : 'अकाउंट बन गया और लॉगिन सफल हुआ!');
   }else{
-    message('अकाउंट बनाने का अनुरोध भेजा गया। (त्वरित लॉगिन के लिए Supabase में "Confirm email" को OFF करें।)');
+    message('अकाउंट बनाने का अनुरोध भेजा गया।');
   }
 };
 
@@ -988,7 +1122,6 @@ $('logoutBtn').onclick = async () => {
   message('लॉगआउट हो गया।');
 };
 
-// Customer Booking
 $('bookBtn').onclick = async () => {
   if(!configured || !currentUser) return message('पहले लॉगिन करें।', true);
   const payload = {
@@ -1089,9 +1222,7 @@ async function loadOrders(){
 }
 $('refreshBtn').onclick = loadOrders;
 
-// =====================================================================
-// WORKER PANEL: REGISTRATION -> ₹25 UPI FEE -> DASHBOARD
-// =====================================================================
+// WORKER PANEL
 $('workerApply').onclick = async () => {
   if(!configured || !currentUser) return message('पहले लॉगिन करें।', true);
   const payload = {
@@ -1143,7 +1274,6 @@ async function loadWorkerDashboard(fromRealtime = false){
     return;
   }
 
-  // Case 1: Naya Worker -> Registration Form
   if(!app){
     $('workerStatusBanner').classList.add('hidden');
     $('workerRegBox').classList.remove('hidden');
@@ -1152,7 +1282,8 @@ async function loadWorkerDashboard(fromRealtime = false){
     return;
   }
 
-  // Case 2: Registered, Pending Approval
+  currentWorkerName = app.full_name || 'WORPRO Partner';
+
   if(app.status === 'pending'){
     $('workerRegBox').classList.add('hidden');
     $('workerDashboard').classList.add('hidden');
@@ -1171,7 +1302,6 @@ async function loadWorkerDashboard(fromRealtime = false){
     return;
   }
 
-  // Case 3: Rejected
   if(app.status === 'rejected'){
     $('workerStatusBanner').className = 'notice error';
     $('workerStatusBanner').textContent = '❌ आपका वर्कर आवेदन अस्वीकार कर दिया गया है। सहायता के लिए WhatsApp पर संपर्क करें।';
@@ -1181,7 +1311,6 @@ async function loadWorkerDashboard(fromRealtime = false){
     return;
   }
 
-  // Case 4: Approved -> UNLOCK DASHBOARD!
   $('workerStatusBanner').classList.add('hidden');
   $('workerRegBox').classList.add('hidden');
   $('workerFeeBox').classList.add('hidden');
@@ -1345,9 +1474,7 @@ async function loadCompletedWorkerJobs(){
 }
 $('workerRefreshBtn').onclick = () => loadWorkerDashboard(false);
 
-// =====================================================================
 // ADMIN MASTER CONTROL
-// =====================================================================
 async function loadWorkerApplications(){
   const { data, error } = await supabase
     .from('worker_applications')
@@ -1426,7 +1553,7 @@ async function loadPendingWorkerQuotes(){
       btn.disabled = true;
       const { error } = await supabase.rpc('approve_worker_quote', { p_assignment_id: id, p_approved_amount: amount });
       if(error){ btn.disabled = false; return message('मंजूर नहीं हुई: ' + error.message, true); }
-      message('कीमत मंजूर हो गई और 70/30 हिसाब अपडेट हो गया!');
+      message('कीमत मंजूर हो गई और 90/10 हिसाब अपडेट हो गया!');
       await loadAllAdminData();
     };
   });
@@ -1549,17 +1676,21 @@ $('exportCsvBtn').onclick = () => {
 
 // Boot
 renderServiceCards();
-if(configured){
-  supabase.auth.onAuthStateChange((event) => {
-    if(event === 'PASSWORD_RECOVERY'){ showPasswordRecovery(); return; }
-    setTimeout(() => refreshSession(), 0);
-  });
-}
-await refreshSession();
-if(window.location.hash.includes('type=recovery') || window.location.search.includes('type=recovery')){
-  $('setupNotice').classList.add('hidden');
-  showPasswordRecovery();
+const isFriendPay = initFriendPayMode();
+
+if(!isFriendPay){
+  if(configured){
+    supabase.auth.onAuthStateChange((event) => {
+      if(event === 'PASSWORD_RECOVERY'){ showPasswordRecovery(); return; }
+      setTimeout(() => refreshSession(), 0);
+    });
+  }
+  await refreshSession();
+  if(window.location.hash.includes('type=recovery') || window.location.search.includes('type=recovery')){
+    $('setupNotice').classList.add('hidden');
+    showPasswordRecovery();
+  }
 }
 </script>
 </body>
-          </html>
+  </html>

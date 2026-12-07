@@ -1034,8 +1034,8 @@ async function loadRole(){
     $('ordersTabBtn').classList.remove('hidden');
     $('workerTabBtn').classList.remove('hidden');
   }else if(selectedLoginMode === 'worker'){
-    $('custTabBtn').classList.add('hidden');
-    $('ordersTabBtn').classList.add('hidden');
+    $('custTabBtn').classList.remove('hidden');
+    $('ordersTabBtn').classList.remove('hidden');
     $('workerTabBtn').classList.remove('hidden');
   }else{
     $('custTabBtn').classList.remove('hidden');

@@ -1759,7 +1759,87 @@ $('exportCsvBtn').onclick = () => {
   a.click();
 };
 
-// Boot
+// =====================================================================
+// WORPRO AI HELP BOT (SOLVES 80% QUERIES, THEN ESCALATES TO WHATSAPP)
+// =====================================================================
+let botInitialized = false;
+
+function addBotMsg(text, sender = 'ai'){
+  const box = $('botMsgs');
+  const div = document.createElement('div');
+  div.className = `bot-msg ${sender}`;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function getBotReply(raw){
+  const q = raw.toLowerCase();
+
+  // Check WhatsApp / Human escalation request
+  if(/(admin|insaan|human|complaint|shikayat|baat|call|agent|help nahi|solve nahi|नहीं हुआ)/.test(q)){
+    return 'कोई बात नहीं! नीचे हरे रंग का "💬 WhatsApp Admin" बटन दबाएँ — आपका सवाल सीधे WORPRO टीम के WhatsApp पर चला जाएगा और हम तुरंत मदद करेंगे।';
+  }
+  // Booking Steps
+  if(/(book|booking|order|kaise|karwaye|बुक|बुकिंग)/.test(q) && !/(cancel|radd|कैंसिल|रद्द)/.test(q)){
+    return '🏠 बुकिंग करना बहुत आसान है:\n1. पहले "ग्राहक (Customer)" चुनकर लॉगिन करें।\n2. अपनी सर्विस चुनें (जैसे Electrician, Plumber)।\n3. नाम, नंबर, पूरा पता, 6-अंक का PIN कोड (जैसे 224122) और काम लिखकर "✅ बुकिंग कन्फर्म करें" दबाएँ!\n"मेरी बुकिंग" में आपको लाइव स्टेटस और पार्टनर का नंबर मिल जाएगा।';
+  }
+  // Rates & Services
+  if(/(rate|price|charge|kitna|cost|paisa|fee|रेट|कीमत|चार्ज|कितना)/.test(q) && !/(25|worker|partner|वर्कर)/.test(q)){
+    return '💰 शुरुआती विज़िट चार्ज:\n🔧 Plumbing / ⚡ Electrician: ₹199 से\n🪚 Carpenter: ₹249 से\n🧹 Cleaning / 🏠 Maid / 🔌 Appliance: ₹299 से\n❄️ AC Repair: ₹399 से\n🎨 Painting / 🚗 Driver: ₹499 से\n✨ Deep Cleaning: ₹899 से\n(फाइनल बिल काम पूरा होने पर एडमिन द्वारा कन्फर्म किया जाता है + 30-दिन गारंटी मिलती है!)';
+  }
+  // Worker Registration & ₹25 Fee
+  if(/(worker|partner|join|kaam|job|25|approve|dashboard|वर्कर|पार्टनर|डैशबोर्ड)/.test(q)){
+    return '🛠️ WORPRO पार्टनर बनने का तरीका:\n1. लॉगिन स्क्रीन पर "वर्कर पार्टनर (Worker)" चुनें और अकाउंट बनाएँ।\n2. अपना नाम, काम, अनुभव, इलाका और 6-अंक का PIN कोड भरें।\n3. ₹25 वन-टाइम फीस QR से जमा करके 12-अंक का UTR नंबर डालें।\n4. एडमिन चेक करते ही आपका डैशबोर्ड खुल जाएगा! (90% कमाई आपकी, सिर्फ 10% WORPRO फीस)।';
+  }
+  // UPI / QR / Limit Error / UTR / Ask a Friend
+  if(/(upi|qr|limit|utr|pay|payment|gpay|phonepe|friend|dost|error|पेमेंट|लिमिट)/.test(q)){
+    return '💳 अगर Direct UPI में "Bank Limit" एरर आए तो:\n1️⃣ "📥 QR Download" दबाकर QR सेव करें, फिर GPay/PhonePe में "Scan -> Upload from Gallery" से पे करें!\n2️⃣ या "🤝 दोस्त से पे कराएँ (Ask a Friend)" दबाकर दोस्त को QR भेजें।\n3️⃣ पेमेंट के बाद 12-अंक का UTR नंबर जरूर डालें (UTR आपको PhonePe/GPay History -> Transaction Details में मिलेगा)।';
+  }
+  // Cancel Booking
+  if(/(cancel|radd|hatana|कैंसिल|रद्द)/.test(q)){
+    return '❌ बुकिंग कैंसिल नियम:\n"📋 मेरी बुकिंग" में जाएँ — जब तक किसी वर्कर ने काम Accept नहीं किया है (Status = NEW), तब तक आप "❌ Cancel Booking" बटन से बुकिंग रद्द कर सकते हैं। अगर वर्कर ने काम ले लिया हो और कैंसिल करना हो, तो नीचे WhatsApp Admin बटन से संपर्क करें।';
+  }
+  // Password / Login
+  if(/(password|forgot|login|bhul|signup|पासवर्ड|लॉगिन|अकाउंट)/.test(q)){
+    return '🔐 लॉगिन / पासवर्ड मदद:\n• नया अकाउंट बनाने के लिए कम से कम 8 अक्षर का पासवर्ड रखें (👁️ बटन से पासवर्ड देख सकते हैं)।\n• अगर पासवर्ड भूल गए हैं तो "पासवर्ड भूल गए?" दबाएँ — या नीचे WhatsApp Admin पर अपना ईमेल भेज दें, हम 1 मिनट में नया पासवर्ड सेट कर देंगे!';
+  }
+  // Warranty / Safety
+  if(/(warranty|guarantee|safe|trust|number|contact|गारंटी|सुरक्षा)/.test(q)){
+    return '🛡️ WORPRO पर हर काम पर 30 दिन की सर्विस सपोर्ट गारंटी मिलती है। आपका फोन नंबर और पता सिर्फ एडमिन और आपके चुने हुए पार्टनर को ही दिखता है।';
+  }
+
+  return 'माफ़ कीजिए, मैं आपका यह सवाल पूरी तरह समझ नहीं पाया। आप ऊपर दिए बटन चुन सकते हैं — या नीचे "💬 WhatsApp Admin" दबाकर सीधे हमारी टीम से बात कर सकते हैं!';
+}
+
+function handleBotQuestion(q){
+  const text = (q || '').trim();
+  if(!text) return;
+  addBotMsg(text, 'user');
+  // Update WhatsApp escalation link with user's exact question!
+  $('waHelpBtn').href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Namaste WORPRO Admin, mujhe app mein yeh madad chahiye: ' + text)}`;
+  setTimeout(() => addBotMsg(getBotReply(text), 'ai'), 280);
+}
+
+$('botLauncherBtn').onclick = () => {
+  $('aiBotWindow').classList.toggle('hidden');
+  if(!botInitialized){
+    botInitialized = true;
+    addBotMsg('नमस्ते! 👋 मैं WORPRO साथी हूँ।\nबताइए मैं आपकी क्या मदद कर सकता हूँ? नीचे से कोई सवाल चुनें या अपना सवाल लिखें:', 'ai');
+  }
+};
+$('botCloseBtn').onclick = () => $('aiBotWindow').classList.add('hidden');
+$('botChips').querySelectorAll('.bot-chip').forEach(btn => {
+  btn.onclick = () => handleBotQuestion(btn.dataset.q);
+});
+$('botForm').onsubmit = (e) => {
+  e.preventDefault();
+  const inp = $('botInput');
+  const val = inp.value;
+  inp.value = '';
+  handleBotQuestion(val);
+};
+  // Boot
 renderServiceCards();
 const isFriendPay = initFriendPayMode();
 

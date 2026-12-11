@@ -651,7 +651,40 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   </div>
 </main>
 
-<a id="waHelpBtn" class="wa-float" target="_blank" rel="noopener">💬 <span data-hi="सहायता (WhatsApp)" data-en="Help (WhatsApp)">सहायता (WhatsApp)</span></a>
+<button type="button" id="botLauncherBtn" class="bot-launcher">
+  <i></i> 🤖 <span data-hi="मदद (AI Help)" data-en="AI Help">मदद (AI Help)</span>
+</button>
+
+<div id="aiBotWindow" class="bot-win hidden">
+  <div class="bot-head">
+    <div>
+      <div style="font-weight:900;font-size:14.5px">🤖 WORPRO साथी (AI Help)</div>
+      <div style="font-size:11px;color:#dbeafe">तुरंत मदद • न हल हो तो WhatsApp करें</div>
+    </div>
+    <button type="button" id="botCloseBtn" style="background:rgba(255,255,255,.18);box-shadow:none;padding:5px 10px;font-size:14px">✕</button>
+  </div>
+
+  <div id="botMsgs" class="bot-msgs"></div>
+
+  <div class="bot-chips" id="botChips">
+    <button type="button" class="bot-chip" data-q="Booking kaise karein?">🏠 बुक कैसे करें?</button>
+    <button type="button" class="bot-chip" data-q="Rates kitne hain?">💰 रेट लिस्ट</button>
+    <button type="button" class="bot-chip" data-q="Worker kaise banein aur 25 fee?">🛠️ वर्कर बनें (₹25)</button>
+    <button type="button" class="bot-chip" data-q="UPI payment ya QR limit error aa raha hai">💳 QR/UPI दिक्कत</button>
+    <button type="button" class="bot-chip" data-q="Booking cancel kaise karein?">❌ कैंसिल नियम</button>
+    <button type="button" class="bot-chip" data-q="Password bhul gaye">🔐 पासवर्ड भूल गए</button>
+  </div>
+
+  <form id="botForm" class="bot-form">
+    <input id="botInput" placeholder="अपनी समस्या लिखें..." autocomplete="off">
+    <button type="submit">➤</button>
+  </form>
+
+  <div class="bot-foot">
+    <span style="color:#166534;font-weight:700">हल नहीं मिला?</span>
+    <a id="waHelpBtn" class="bot-wa-btn" target="_blank" rel="noopener">💬 WhatsApp Admin</a>
+  </div>
+</div>
 <div id="modalRoot"></div>
 <div id="toast" class="hidden"></div>
 
